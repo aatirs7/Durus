@@ -6,6 +6,27 @@
 import type { AskAnswer } from "./ask";
 
 export const BOOK: Record<string, AskAnswer> = {
+ "addiction": {
+  "line": "These are the places the Quran speaks about turning away from harmful habits and seeking support.",
+  "results": [
+   {
+    "ref": "7:200-201",
+    "reason": "Seeks protection from unseen negative urges and remembers guidance when troubled."
+   },
+   {
+    "ref": "12:53",
+    "reason": "Acknowledges that inner impulses can lean toward harm unless mercy intervenes."
+   },
+   {
+    "ref": "2:186",
+    "reason": "Answers those who call out for help, promising closeness to those in need."
+   },
+   {
+    "ref": "13:28",
+    "reason": "Finds true rest and steadiness of heart through the remembrance of the Divine."
+   }
+  ]
+ },
  "afraid of death": {
   "line": "Here are some places where the Quran speaks about meeting death and what follows.",
   "results": [
@@ -27,6 +48,23 @@ export const BOOK: Record<string, AskAnswer> = {
    }
   ]
  },
+ "allahs mercy": {
+  "line": "Here are some places where the Quran speaks about the mercy of Allah.",
+  "results": [
+   {
+    "ref": "39:53",
+    "reason": "An invitation to never despair of boundless forgiveness and compassion."
+   },
+   {
+    "ref": "7:156",
+    "reason": "The divine care encompasses all things and is written for those who walk carefully."
+   },
+   {
+    "ref": "6:54",
+    "reason": "A personal promise that the Creator has decreed compassion upon Himself."
+   }
+  ]
+ },
  "anger": {
   "line": "These are the places where the Quran speaks about managing anger.",
   "results": [
@@ -41,6 +79,27 @@ export const BOOK: Record<string, AskAnswer> = {
    {
     "ref": "41:34",
     "reason": "It suggests responding to hostility with something better to turn enmity into friendship."
+   }
+  ]
+ },
+ "anger management": {
+  "line": "Here are the places the Quran speaks about managing anger.",
+  "results": [
+   {
+    "ref": "3:134",
+    "reason": "Mentions those who hold back their anger and pardon people."
+   },
+   {
+    "ref": "41:34",
+    "reason": "Advises responding to harshness with something better to turn animosity into closeness."
+   },
+   {
+    "ref": "42:37",
+    "reason": "Describes believers as those who forgive when they are angry."
+   },
+   {
+    "ref": "7:199",
+    "reason": "Encourages overlooking faults, commanding what is right, and turning away from the ignorant."
    }
   ]
  },
@@ -79,6 +138,78 @@ export const BOOK: Record<string, AskAnswer> = {
    {
     "ref": "25:63",
     "reason": "Describes those who walk upon the earth in a humble manner."
+   }
+  ]
+ },
+ "backbiting": {
+  "line": "Here are the places the Quran speaks about speaking ill of others.",
+  "results": [
+   {
+    "ref": "49:11-12",
+    "reason": "Prohibits mocking, suspicion, and speaking behind one another's backs, comparing it to consuming the flesh of a deceased brother."
+   },
+   {
+    "ref": "104:1",
+    "reason": "Warns those who constantly find fault and speak ill of others behind their backs."
+   }
+  ]
+ },
+ "bad friends": {
+  "line": "Here are the places where the Quran speaks about keeping away from unhelpful companions.",
+  "results": [
+   {
+    "ref": "25:27-29",
+    "reason": "Desperation is expressed over having taken someone who led away from guidance as a companion."
+   },
+   {
+    "ref": "18:28",
+    "reason": "Patience is advised alongside those who call upon their Lord morning and evening."
+   },
+   {
+    "ref": "43:67",
+    "reason": "Close friends will become enemies to one another on that Day, except those mindful of duty."
+   }
+  ]
+ },
+ "being patient": {
+  "line": "Here are places where the Quran speaks about patience during difficult times.",
+  "results": [
+   {
+    "ref": "94:5-6",
+    "reason": "Ease always accompanies hardship."
+   },
+   {
+    "ref": "2:153",
+    "reason": "Help is found through patience and prayer."
+   },
+   {
+    "ref": "3:200",
+    "reason": "Believers are urged to endure, persevere, and remain steadfast."
+   },
+   {
+    "ref": "2:155-157",
+    "reason": "Glad tidings are given to those who remain patient when tested."
+   }
+  ]
+ },
+ "being wronged": {
+  "line": "Here are the places the Quran speaks about facing injustice and being wronged.",
+  "results": [
+   {
+    "ref": "42:40",
+    "reason": "Equitable response to wrongdoing is mentioned alongside the immense reward for those who forgive."
+   },
+   {
+    "ref": "14:42",
+    "reason": "Assurance is given that every injustice is witnessed and delayed only until a destined time."
+   },
+   {
+    "ref": "26:227",
+    "reason": "An exception is made for those who stand up for justice after having suffered wrong."
+   },
+   {
+    "ref": "4:148",
+    "reason": "Speaking openly about unfair treatment is permitted for the one who has suffered injustice."
    }
   ]
  },
@@ -174,6 +305,86 @@ export const BOOK: Record<string, AskAnswer> = {
    }
   ]
  },
+ "career": {
+  "line": "Here are places where the Quran speaks about work and striving.",
+  "results": [
+   {
+    "ref": "62:10",
+    "reason": "Spreading out after prayer to seek provision."
+   },
+   {
+    "ref": "17:35",
+    "reason": "Measuring accurately and weighing with a fair balance."
+   },
+   {
+    "ref": "53:39",
+    "reason": "Striving and seeing the outcome of one's efforts."
+   },
+   {
+    "ref": "94:5-6",
+    "reason": "Ease accompanying hardship."
+   }
+  ]
+ },
+ "character": {
+  "line": "Here are the places in the Quran that speak about character.",
+  "results": [
+   {
+    "ref": "68:4",
+    "reason": "Mentions the noble moral character possessed by the Prophet."
+   },
+   {
+    "ref": "41:34",
+    "reason": "Encourages responding to ill treatment with goodness to turn enmity into friendship."
+   },
+   {
+    "ref": "3:134",
+    "reason": "Describes those who control their anger and pardon others as beloved."
+   },
+   {
+    "ref": "33:21",
+    "reason": "Presents an excellent pattern of conduct in the life of the Prophet."
+   }
+  ]
+ },
+ "charity": {
+  "line": "Here are the places where the Quran speaks about giving charity.",
+  "results": [
+   {
+    "ref": "2:261-262",
+    "reason": "Giving for the cause is compared to a seed that multiplies into many grains."
+   },
+   {
+    "ref": "2:274",
+    "reason": "Those who give support through various times receive their reward with their Lord."
+   },
+   {
+    "ref": "3:92",
+    "reason": "True righteousness is reached by spending from what is cherished most."
+   }
+  ]
+ },
+ "children": {
+  "line": "Here are some places where the Quran speaks about children.",
+  "results": [
+   {
+    "ref": "25:74",
+    "reason": "A prayer for spouses and descendants to be a source of peace and joy."
+   },
+   {
+    "ref": "18:46",
+    "reason": "Descendants and wealth are described as adornments of worldly life, while enduring deeds matter most."
+   },
+   {
+    "ref": "64:15",
+    "reason": "Family and offspring are mentioned as a trial, with a great reward awaiting those who remain mindful."
+   },
+   {
+    "ref": "17:31",
+    "reason": "Prohibition against ending lives out of fear of poverty, as provision is guaranteed for all."
+   }
+  ]
+ },
  "confidence": {
   "line": "Here is where the Quran speaks about confidence, strength, and standing firm.",
   "results": [
@@ -245,6 +456,86 @@ export const BOOK: Record<string, AskAnswer> = {
    }
   ]
  },
+ "cure": {
+  "line": "Here are the places where the Quran speaks about healing and restoration.",
+  "results": [
+   {
+    "ref": "17:82",
+    "reason": "Describes the guidance sent down as a healing and a mercy for those who believe."
+   },
+   {
+    "ref": "16:69",
+    "reason": "Mentions a liquid produced from within bees containing healing for people."
+   },
+   {
+    "ref": "10:57",
+    "reason": "Speaks of guidance arriving from the Sustainer to heal what is within the hearts."
+   },
+   {
+    "ref": "26:80",
+    "reason": "Records the prophetic prayer expressing trust that the Creator alone brings recovery from illness."
+   },
+   {
+    "ref": "41:44",
+    "reason": "States that the scripture serves as guidance and healing for those who hold faith."
+   }
+  ]
+ },
+ "death of a loved one": {
+  "line": "Here are the places in the Quran that speak about the loss of a loved one.",
+  "results": [
+   {
+    "ref": "2:155-157",
+    "reason": "Patient endurance brings blessings and divine grace when facing trials and loss."
+   },
+   {
+    "ref": "3:185",
+    "reason": "Every soul will experience death, and true success is realized in the next life."
+   },
+   {
+    "ref": "21:35",
+    "reason": "Every person experiences mortality as a test before returning to the ultimate destination."
+   },
+   {
+    "ref": "29:57",
+    "reason": "Every living soul will experience the reality of death and return."
+   }
+  ]
+ },
+ "debt": {
+  "line": "Here are the places the Quran speaks about debt.",
+  "results": [
+   {
+    "ref": "2:282",
+    "reason": "Emphasizes documenting financial obligations thoroughly with a scribe and witnesses."
+   },
+   {
+    "ref": "2:280",
+    "reason": "Advises granting time for ease to those facing hardship in settling their dues."
+   },
+   {
+    "ref": "2:283",
+    "reason": "Mentions securities or collateral when transactions happen without a written record."
+   }
+  ]
+ },
+ "decision": {
+  "line": "Here are the places the Quran speaks about making a decision.",
+  "results": [
+   {
+    "ref": "3:159",
+    "reason": "Consult with others and then rely completely upon Allah when taking a course of action."
+   },
+   {
+    "ref": "2:216",
+    "reason": "Something may appear undesirable while ultimately being best, or desirable while ultimately being harmful."
+   },
+   {
+    "ref": "65:3",
+    "reason": "Whoever relies upon Allah will find that He brings about a way forward."
+   }
+  ]
+ },
  "depression": {
   "line": "Here are some places in the Quran where comfort is found during hardship.",
   "results": [
@@ -266,6 +557,44 @@ export const BOOK: Record<string, AskAnswer> = {
    }
   ]
  },
+ "difficult times": {
+  "line": "Here are the places the Quran speaks about finding ease in difficult times.",
+  "results": [
+   {
+    "ref": "94:5-6",
+    "reason": "Difficulty is unfailingly accompanied by relief."
+   },
+   {
+    "ref": "2:153",
+    "reason": "Patience and prayer bring divine companionship through hardship."
+   },
+   {
+    "ref": "2:286",
+    "reason": "No soul is burdened beyond its capacity."
+   },
+   {
+    "ref": "3:200",
+    "reason": "Perseverance and steadfastness lead to ultimate success."
+   },
+   {
+    "ref": "65:2-3",
+    "reason": "A way out and unexpected provision are granted to those mindful of their duty."
+   }
+  ]
+ },
+ "divorce": {
+  "line": "Here are the places where the Quran speaks about divorce, and a qualified scholar can provide a ruling.",
+  "results": [
+   {
+    "ref": "65",
+    "reason": "Directives on waiting periods, fairness, and trusting in provision during separation."
+   },
+   {
+    "ref": "2:226-235",
+    "reason": "Guidelines on waiting times, amicable settlements, financial provisions, and fair treatment."
+   }
+  ]
+ },
  "doubt": {
   "line": "Here are the places the Quran addresses doubt and seeking certainty.",
   "results": [
@@ -283,6 +612,27 @@ export const BOOK: Record<string, AskAnswer> = {
    }
   ]
  },
+ "ease after hardship": {
+  "line": "These are the places in the Quran that speak about relief following hardship.",
+  "results": [
+   {
+    "ref": "94",
+    "reason": "Surah that reassures the heart that every difficult time is accompanied by relief."
+   },
+   {
+    "ref": "65:2-3",
+    "reason": "Passage mentioning that relief and provision are granted to those mindful of their duty."
+   },
+   {
+    "ref": "13:28",
+    "reason": "Verse noting that hearts find true peace and comfort through remembrance."
+   },
+   {
+    "ref": "2:286",
+    "reason": "Prayer acknowledging human limits, followed by divine ease and support."
+   }
+  ]
+ },
  "envy": {
   "line": "Here is where the Quran speaks about envy and seeking protection from it.",
   "results": [
@@ -293,6 +643,23 @@ export const BOOK: Record<string, AskAnswer> = {
    {
     "ref": "4:54",
     "reason": "Mentions people who feel resentment because of what others received from divine favor."
+   }
+  ]
+ },
+ "exams": {
+  "line": "Here are the places the Quran speaks about seeking knowledge and steadfastness.",
+  "results": [
+   {
+    "ref": "20:114",
+    "reason": "A prayer asking for an increase in knowledge."
+   },
+   {
+    "ref": "20:25-28",
+    "reason": "A prayer for clarity of speech and an ease in understanding tasks."
+   },
+   {
+    "ref": "96:1-5",
+    "reason": "Reminds that learning happens by the grace of the Creator who taught humanity."
    }
   ]
  },
@@ -317,6 +684,52 @@ export const BOOK: Record<string, AskAnswer> = {
    }
   ]
  },
+ "failure": {
+  "line": "Here are some places where the Quran speaks about setbacks and perseverance.",
+  "results": [
+   {
+    "ref": "3:139",
+    "reason": "Bids the believers not to lose heart or grieve over trials."
+   },
+   {
+    "ref": "2:155-157",
+    "reason": "Tells of tests with hardship and promises inner peace for the steadfast."
+   },
+   {
+    "ref": "94:5-6",
+    "reason": "Assures that every difficult phase is accompanied by ease."
+   },
+   {
+    "ref": "29:2-3",
+    "reason": "Notes that people will be tested to distinguish those who remain true."
+   }
+  ]
+ },
+ "family problems": {
+  "line": "Here are some places in the Quran that address family matters and relationships.",
+  "results": [
+   {
+    "ref": "4:1",
+    "reason": "Reminds humanity to honor the shared ties of kinship."
+   },
+   {
+    "ref": "30:21",
+    "reason": "Describes tranquility, love, and compassion placed within spousal relationships."
+   },
+   {
+    "ref": "17:23-24",
+    "reason": "Instructs on treating parents with kindness, humility, and ongoing care."
+   },
+   {
+    "ref": "4:36",
+    "reason": "Urges goodness toward parents, close relatives, and family members."
+   },
+   {
+    "ref": "64:15",
+    "reason": "Notes that wealth and children can sometimes present trials for faith."
+   }
+  ]
+ },
  "fear": {
   "line": "Here are places in the Quran where comfort and protection are mentioned during fearful times.",
   "results": [
@@ -334,12 +747,189 @@ export const BOOK: Record<string, AskAnswer> = {
    }
   ]
  },
+ "finding a spouse": {
+  "line": "Here are the places in the Quran that speak about finding a spouse.",
+  "results": [
+   {
+    "ref": "30:21",
+    "reason": "Mention of partners being created from yourselves so that you may find tranquility in them."
+   },
+   {
+    "ref": "25:74",
+    "reason": "A prayer asking for spouses and descendants who will be a comfort to the eyes."
+   },
+   {
+    "ref": "24:32",
+    "reason": "Encouragement to help facilitate marriage for those who are unmarried."
+   }
+  ]
+ },
+ "forgive my sins": {
+  "line": "Here are the places the Quran speaks about seeking forgiveness.",
+  "results": [
+   {
+    "ref": "39:53",
+    "reason": "Invites all who have strayed to turn back, promising complete forgiveness."
+   },
+   {
+    "ref": "4:110",
+    "reason": "Assures that anyone who seeks forgiveness will find a forgiving and merciful presence."
+   },
+   {
+    "ref": "25:70",
+    "reason": "Mentions those whose past wrongs are transformed into good deeds through sincere repentance."
+   }
+  ]
+ },
+ "forgiveness": {
+  "line": "Here are some of the places where the Quran speaks about forgiveness.",
+  "results": [
+   {
+    "ref": "39:53",
+    "reason": "An invitation to never despair, stating that all faults can be overlooked."
+   },
+   {
+    "ref": "4:110",
+    "reason": "Assurance that seeking grace after a fault leads to finding mercy."
+   },
+   {
+    "ref": "25:70",
+    "reason": "The promise that wrongdoings are replaced with good deeds for those who return."
+   },
+   {
+    "ref": "42:40",
+    "reason": "The reminder that pardoning others brings a reward from the Source of grace."
+   }
+  ]
+ },
+ "forgiving others": {
+  "line": "Here are some places where the Quran speaks about forgiving others.",
+  "results": [
+   {
+    "ref": "42:40",
+    "reason": "It mentions that pardoning brings a reward from Allah."
+   },
+   {
+    "ref": "24:22",
+    "reason": "It encourages overlooking faults and pardoning so that one may hope for forgiveness."
+   },
+   {
+    "ref": "7:199",
+    "reason": "It advises holding to forgiveness and turning away from those who lack understanding."
+   }
+  ]
+ },
+ "friendship": {
+  "line": "Here is where the Quran speaks about friendship and companions.",
+  "results": [
+   {
+    "ref": "25:27-29",
+    "reason": "Regrets over having taken a misleading companion instead of following the path."
+   },
+   {
+    "ref": "18:28",
+    "reason": "Staying with those who call upon their Lord morning and evening."
+   },
+   {
+    "ref": "43:67",
+    "reason": "How loyal companions will become enemies to one another except the mindful."
+   },
+   {
+    "ref": "49:10",
+    "reason": "Believers are brothers, so make peace between your brothers."
+   }
+  ]
+ },
+ "getting married": {
+  "line": "Here is where the Quran speaks about marriage and spouses.",
+  "results": [
+   {
+    "ref": "30:21",
+    "reason": "Mentions tranquility, love, and mercy placed between spouses as a sign."
+   },
+   {
+    "ref": "25:74",
+    "reason": "Includes a prayer for spouses and descendants to be a comfort to the eyes."
+   },
+   {
+    "ref": "2:187",
+    "reason": "Describes spouses as garments for one another."
+   },
+   {
+    "ref": "24:32",
+    "reason": "Encourages supporting the marriage of eligible individuals among the community."
+   }
+  ]
+ },
  "giving up": {
   "line": "Here are some places in the Quran that speak about this feeling.",
   "results": [
    {
     "ref": "12:87",
     "reason": "Never lose hope in what is with the Divine."
+   }
+  ]
+ },
+ "good company": {
+  "line": "Here are the places the Quran speaks about good company.",
+  "results": [
+   {
+    "ref": "18:28",
+    "reason": "Instructs staying patient in the company of those who call upon their Lord."
+   },
+   {
+    "ref": "43:67",
+    "reason": "Mentions how close companions will become enemies to each other except for the mindful."
+   },
+   {
+    "ref": "25:27-29",
+    "reason": "Depicts deep regret over having taken a misleading person as a companion."
+   },
+   {
+    "ref": "49:10",
+    "reason": "Reminds that believers are brothers and sisters, urging peace between them."
+   }
+  ]
+ },
+ "good manners": {
+  "line": "Here are some of the places in the Quran where good character is highlighted.",
+  "results": [
+   {
+    "ref": "41:34",
+    "reason": "Responding to negativity with kindness transforms hostility into warm friendship."
+   },
+   {
+    "ref": "25:63",
+    "reason": "Walking gently on the earth and responding calmly to harsh words define true grace."
+   },
+   {
+    "ref": "68:4",
+    "reason": "The Prophet is described as possessing an exalted standard of character."
+   },
+   {
+    "ref": "3:134",
+    "reason": "True goodness involves restraining anger and pardoning others."
+   },
+   {
+    "ref": "33:21",
+    "reason": "The Prophet's life offers an exemplary model of conduct to follow."
+   }
+  ]
+ },
+ "gossip": {
+  "line": "Here are the places the Quran speaks about speaking ill of others.",
+  "results": [
+   {
+    "ref": "49:11-12",
+    "reason": "Prohibits mocking, demeaning names, suspicion, spying, and speaking ill of others behind their backs."
+   },
+   {
+    "ref": "104:1",
+    "reason": "Warns against the habit of finding fault and speaking ill of people behind their backs."
+   },
+   {
+    "ref": "68:10-11",
+    "reason": "Cautions against habitual contempt, spreading malicious gossip, and stirring up trouble between people."
    }
   ]
  },
@@ -353,6 +943,23 @@ export const BOOK: Record<string, AskAnswer> = {
    {
     "ref": "55",
     "reason": "A repeated refrain asks which of the creator's favors can be denied."
+   }
+  ]
+ },
+ "grief": {
+  "line": "Here are the places the Quran speaks about grief and loss.",
+  "results": [
+   {
+    "ref": "2:155-157",
+    "reason": "Good news comes to those who remain steadfast when facing distress and loss."
+   },
+   {
+    "ref": "93",
+    "reason": "Comfort is offered during times of deep emotional pain and feeling forsaken."
+   },
+   {
+    "ref": "12",
+    "reason": "Patience through profound sorrow and separation is portrayed through a prophet's life."
    }
   ]
  },
@@ -394,6 +1001,52 @@ export const BOOK: Record<string, AskAnswer> = {
    }
   ]
  },
+ "having a baby": {
+  "line": "These are the places in the Quran that speak about hoping for a child.",
+  "results": [
+   {
+    "ref": "19:2-6",
+    "reason": "A prophet prays quietly for a righteous heir to carry forward his legacy."
+   },
+   {
+    "ref": "3:38",
+    "reason": "A servant of Allah calls out for pure and righteous offspring."
+   },
+   {
+    "ref": "21:89-90",
+    "reason": "A prophet asks for support and is blessed with a long-awaited child."
+   }
+  ]
+ },
+ "healing": {
+  "line": "Here are the places where the Quran speaks about healing.",
+  "results": [
+   {
+    "ref": "16:89",
+    "reason": "Describes what emerges from bees as a remedy for humanity."
+   },
+   {
+    "ref": "17:82",
+    "reason": "States that the scripture contains healing and mercy for believers."
+   },
+   {
+    "ref": "10:57",
+    "reason": "Mentions guidance and healing for what is in the chests."
+   },
+   {
+    "ref": "26:80",
+    "reason": "Quotes the prophet of patience attributing recovery solely to the Creator."
+   },
+   {
+    "ref": "41:44",
+    "reason": "Describes the scripture as guidance and healing for those who believe."
+   },
+   {
+    "ref": "9:14",
+    "reason": "Mentions the healing of the chests of a believing people through victory."
+   }
+  ]
+ },
  "heartbreak": {
   "line": "Here are the places the Quran speaks about grief and finding solace.",
   "results": [
@@ -425,6 +1078,103 @@ export const BOOK: Record<string, AskAnswer> = {
    {
     "ref": "93",
     "reason": "Gives gentle comfort during times of sorrow and abandonment."
+   }
+  ]
+ },
+ "helping others": {
+  "line": "Here are places in the Quran where helping others and good deeds are mentioned.",
+  "results": [
+   {
+    "ref": "2:177",
+    "reason": "Righteousness involves sharing wealth with family, orphans, the needy, travelers, and those who ask."
+   },
+   {
+    "ref": "5:2",
+    "reason": "Believers are instructed to cooperate in righteousness and piety rather than sin and transgression."
+   },
+   {
+    "ref": "76:8-9",
+    "reason": "The righteous feed the needy, the orphan, and the captive purely for the sake of Allah."
+   },
+   {
+    "ref": "2:195",
+    "reason": "Believers are encouraged to spend in charity and do good, as Allah loves those who excel in goodness."
+   },
+   {
+    "ref": "28:77",
+    "reason": "Just as Allah has been good to you, do good to others and spread benefit throughout the land."
+   }
+  ]
+ },
+ "homesick": {
+  "line": "Here are places in the Quran that speak about yearning and return.",
+  "results": [
+   {
+    "ref": "28:85",
+    "reason": "A promise that the one who sent the message will bring the traveler back home."
+   },
+   {
+    "ref": "12:93-96",
+    "reason": "Family sending a garment ahead as a sign of reunion and relief."
+   },
+   {
+    "ref": "28:51",
+    "reason": "The reminder of how messages and guidance are connected across journeys."
+   }
+  ]
+ },
+ "honesty": {
+  "line": "Here are some of the places where the Quran speaks about honesty.",
+  "results": [
+   {
+    "ref": "33:70",
+    "reason": "Instructs believers to remain conscious of their Creator and speak with absolute truth."
+   },
+   {
+    "ref": "9:119",
+    "reason": "Encourages believers to stay true to their word and remain alongside those who are truthful."
+   },
+   {
+    "ref": "4:135",
+    "reason": "Calls for upholding justice and speaking truthfully, even when it is against oneself."
+   }
+  ]
+ },
+ "honoring parents": {
+  "line": "Here are the places in the Quran that speak about honoring parents.",
+  "results": [
+   {
+    "ref": "17:23-24",
+    "reason": "Instructs speaking kindly to parents and treating them with utmost humility and care."
+   },
+   {
+    "ref": "31:14",
+    "reason": "Emphasizes a mother's immense hardship in raising her child and the gratitude due to parents."
+   },
+   {
+    "ref": "46:15",
+    "reason": "Highlights the struggles of pregnancy and nursing, encouraging lifelong gratitude toward parents."
+   }
+  ]
+ },
+ "hope": {
+  "line": "These places in the Quran speak of finding hope and mercy.",
+  "results": [
+   {
+    "ref": "39:53",
+    "reason": "Tells listeners to never despair of divine mercy because everything can be forgiven."
+   },
+   {
+    "ref": "12:87",
+    "reason": "Warns against losing hope in relief, noting that only those who reject faith despair."
+   },
+   {
+    "ref": "15:56",
+    "reason": "Reminds that no one loses hope in ultimate relief except those who are misguided."
+   },
+   {
+    "ref": "65:7",
+    "reason": "Assures that relief and ease frequently follow moments of hardship."
    }
   ]
  },
@@ -466,6 +1216,27 @@ export const BOOK: Record<string, AskAnswer> = {
    }
   ]
  },
+ "husband and wife": {
+  "line": "Here is where the Quran speaks about husbands and wives.",
+  "results": [
+   {
+    "ref": "30:21",
+    "reason": "Mentions tranquility, love, and mercy placed between spouses as a sign."
+   },
+   {
+    "ref": "2:187",
+    "reason": "Describes spouses as garments for one another."
+   },
+   {
+    "ref": "4:19",
+    "reason": "Instructs living with wives in kindness and righteousness."
+   },
+   {
+    "ref": "65:1-7",
+    "reason": "Outlines guidance regarding care and fairness during separation."
+   }
+  ]
+ },
  "i cant sleep": {
   "line": "Here are the places the Quran mentions for before sleep and peace.",
   "results": [
@@ -492,6 +1263,23 @@ export const BOOK: Record<string, AskAnswer> = {
    {
     "ref": "114",
     "reason": "Surah an-Nas is recited before resting seeking protection from hidden whispers."
+   }
+  ]
+ },
+ "i failed": {
+  "line": "These are the places the Quran speaks about finding hope and moving forward.",
+  "results": [
+   {
+    "ref": "94:5-6",
+    "reason": "Difficulty is always accompanied by ease."
+   },
+   {
+    "ref": "39:53",
+    "reason": "Despair not of mercy, for all shortcomings can be forgiven."
+   },
+   {
+    "ref": "12:87",
+    "reason": "Despair not of relief, for only those who reject faith despair."
    }
   ]
  },
@@ -821,6 +1609,27 @@ export const BOOK: Record<string, AskAnswer> = {
    }
   ]
  },
+ "i feel numb": {
+  "line": "Here are places in the Quran that speak to the heart when it feels heavy or distant.",
+  "results": [
+   {
+    "ref": "94",
+    "reason": "Surah that reminds us ease follows every difficulty."
+   },
+   {
+    "ref": "13:28",
+    "reason": "Mention of how hearts find rest through the remembrance of Allah."
+   },
+   {
+    "ref": "65:2-3",
+    "reason": "Comfort for anyone going through hardship, promising a way out and unexpected provision."
+   },
+   {
+    "ref": "2:286",
+    "reason": "Reassurance that no soul is burdened beyond what it can bear."
+   }
+  ]
+ },
  "i feel overwhelmed": {
   "line": "Here are some places where the Quran brings comfort during overwhelming moments.",
   "results": [
@@ -839,6 +1648,27 @@ export const BOOK: Record<string, AskAnswer> = {
    {
     "ref": "2:286",
     "reason": "Burdens are never beyond capacity."
+   }
+  ]
+ },
+ "i feel rejected": {
+  "line": "Here are places in the Quran that speak to feelings of rejection and hardship.",
+  "results": [
+   {
+    "ref": "94:5-6",
+    "reason": "Assures that relief and ease accompany every single difficulty encountered."
+   },
+   {
+    "ref": "12:87",
+    "reason": "Advises never to lose hope in relief during times of despair."
+   },
+   {
+    "ref": "21:87",
+    "reason": "Mentions calling out in deep distress from the darkness of rejection."
+   },
+   {
+    "ref": "39:53",
+    "reason": "Invites those who feel overwhelmed to turn to boundless forgiveness."
    }
   ]
  },
@@ -898,6 +1728,19 @@ export const BOOK: Record<string, AskAnswer> = {
    {
     "ref": "2:286",
     "reason": "No soul is burdened beyond its capacity."
+   }
+  ]
+ },
+ "i feel ungrateful": {
+  "line": "Here are the places the Quran speaks about gratitude and its rewards.",
+  "results": [
+   {
+    "ref": "14:7",
+    "reason": "Acknowledging blessings leads to an increase in goodness and provision."
+   },
+   {
+    "ref": "55",
+    "reason": "Repeatedly asks which of the creator's favors can be denied."
    }
   ]
  },
@@ -1006,6 +1849,27 @@ export const BOOK: Record<string, AskAnswer> = {
    }
   ]
  },
+ "i overthink": {
+  "line": "Here are some places in the Quran where the heart finds rest and relief.",
+  "results": [
+   {
+    "ref": "13:28",
+    "reason": "Mentions how hearts find true peace through remembrance."
+   },
+   {
+    "ref": "94:5-6",
+    "reason": "Reminds that ease always accompanies every difficulty."
+   },
+   {
+    "ref": "2:286",
+    "reason": "States that no soul is burdened beyond its capacity."
+   },
+   {
+    "ref": "65:3",
+    "reason": "Explains that provision and relief come from unexpected places when trust is placed correctly."
+   }
+  ]
+ },
  "i regret": {
   "line": "Here are the places where the Quran speaks about turning back and seeking forgiveness.",
   "results": [
@@ -1020,6 +1884,23 @@ export const BOOK: Record<string, AskAnswer> = {
    {
     "ref": "25:70",
     "reason": "Speaks of those who replace misdeeds with good deeds through sincere turning."
+   }
+  ]
+ },
+ "i sinned": {
+  "line": "Here are the places the Quran speaks about turning back after a misstep.",
+  "results": [
+   {
+    "ref": "39:53",
+    "reason": "An assurance that wrongdoing does not bar anyone from seeking pardon."
+   },
+   {
+    "ref": "4:110",
+    "reason": "Mention of finding forgiveness for any misstep when seeking it properly."
+   },
+   {
+    "ref": "25:70",
+    "reason": "Good news for those who mend their ways and replace misdeeds with right action."
    }
   ]
  },
@@ -1062,6 +1943,23 @@ export const BOOK: Record<string, AskAnswer> = {
    {
     "ref": "4:148",
     "reason": "States that harsh speech is not liked except from one who has been wronged."
+   }
+  ]
+ },
+ "illness": {
+  "line": "Here are the places in the Quran where healing and physical hardship are mentioned.",
+  "results": [
+   {
+    "ref": "26:80",
+    "reason": "Describes the Creator as the sole healer when sickness strikes."
+   },
+   {
+    "ref": "17:82",
+    "reason": "Mentions that what is sent down serves as healing and mercy for people."
+   },
+   {
+    "ref": "10:57",
+    "reason": "Speaks of guidance arriving as a healing for what is within hearts."
    }
   ]
  },
@@ -1318,6 +2216,40 @@ export const BOOK: Record<string, AskAnswer> = {
    }
   ]
  },
+ "infertility": {
+  "line": "Here are the places the Quran speaks about hoping for a child.",
+  "results": [
+   {
+    "ref": "21:89-90",
+    "reason": "A prophet prays for offspring and receives a miraculous response despite old age."
+   },
+   {
+    "ref": "3:38",
+    "reason": "A righteous figure calls upon his Lord in prayer asking for good descendants."
+   },
+   {
+    "ref": "19:2-6",
+    "reason": "A prophet calls upon his Lord in private, expressing his deep longing for an heir."
+   }
+  ]
+ },
+ "injustice": {
+  "line": "Here are places in the Quran where injustice and wrongdoing are mentioned.",
+  "results": [
+   {
+    "ref": "14:42",
+    "reason": "Assurances that the divine response to injustice is merely delayed until a destined day."
+   },
+   {
+    "ref": "26:227",
+    "reason": "An exception made for those who suffer wrong and respond by standing up for themselves."
+   },
+   {
+    "ref": "4:148",
+    "reason": "Permission to speak openly about being wronged without facing blame."
+   }
+  ]
+ },
  "inner peace": {
   "line": "Here are places in the Quran that speak about finding inner peace.",
   "results": [
@@ -1381,6 +2313,23 @@ export const BOOK: Record<string, AskAnswer> = {
    }
   ]
  },
+ "istikhara": {
+  "line": "Here are the places the Quran speaks about turning to Allah for guidance in decisions.",
+  "results": [
+   {
+    "ref": "3:159",
+    "reason": "Consulting and then placing complete reliance on the decision."
+   },
+   {
+    "ref": "2:216",
+    "reason": "Recognizing that the outcome chosen may differ from what is desired."
+   },
+   {
+    "ref": "65:3",
+    "reason": "Sufficient support for whoever entrusts their affairs completely."
+   }
+  ]
+ },
  "jealousy": {
   "line": "Here are the places the Quran speaks about jealousy and envy.",
   "results": [
@@ -1395,6 +2344,23 @@ export const BOOK: Record<string, AskAnswer> = {
    {
     "ref": "12",
     "reason": "Illustrating how sibling rivalry and envy led to plotting against Yusuf in his youth."
+   }
+  ]
+ },
+ "job": {
+  "line": "Here is where the Quran speaks about work and earning a living.",
+  "results": [
+   {
+    "ref": "62:10",
+    "reason": "Spreads out to seek provision after prayer is finished."
+   },
+   {
+    "ref": "17:35",
+    "reason": "Commands fairness and accurate weights in business transactions."
+   },
+   {
+    "ref": "83:1-3",
+    "reason": "Addresses honesty and fairness in measuring for others."
    }
   ]
  },
@@ -1419,6 +2385,69 @@ export const BOOK: Record<string, AskAnswer> = {
    }
   ]
  },
+ "justice": {
+  "line": "Here is where the Quran speaks about justice.",
+  "results": [
+   {
+    "ref": "4:135",
+    "reason": "Emphasizes standing firm for fairness, even against one's own interests or family."
+   },
+   {
+    "ref": "5:8",
+    "reason": "Calls for maintaining uprightness and fairness, ensuring animosity does not lead to bias."
+   },
+   {
+    "ref": "16:90",
+    "reason": "Commands fairness, doing good, and generosity toward relatives while forbidding wrongdoing."
+   }
+  ]
+ },
+ "keeping promises": {
+  "line": "Here are the places the Quran speaks about keeping promises.",
+  "results": [
+   {
+    "ref": "17:34",
+    "reason": "Emphasizes that covenants and promises must be fulfilled."
+   },
+   {
+    "ref": "23:8",
+    "reason": "Describes believers as those who faithfully keep their trusts and promises."
+   },
+   {
+    "ref": "2:177",
+    "reason": "Mentions fulfilling promises as a characteristic of true righteousness."
+   },
+   {
+    "ref": "5:1",
+    "reason": "Commands believers to fulfill all obligations and contracts."
+   },
+   {
+    "ref": "16:91",
+    "reason": "Instructs keeping covenants once made and honoring oaths."
+   }
+  ]
+ },
+ "kindness": {
+  "line": "Here are some places where the Quran speaks about kindness and good character.",
+  "results": [
+   {
+    "ref": "17:23-24",
+    "reason": "Instructs on treating parents with tenderness, respect, and constant care."
+   },
+   {
+    "ref": "41:34",
+    "reason": "Describes responding to harshness with graciousness to turn hostility into warmth."
+   },
+   {
+    "ref": "4:36",
+    "reason": "Encourages being good to relatives, neighbours, companions, and those in need."
+   },
+   {
+    "ref": "2:83",
+    "reason": "Commands speaking kindly to people alongside fulfilling essential duties."
+   }
+  ]
+ },
  "loneliness": {
   "line": "Here are the places the Quran speaks about feeling lonely or seeking closeness.",
   "results": [
@@ -1433,6 +2462,74 @@ export const BOOK: Record<string, AskAnswer> = {
    {
     "ref": "57:4",
     "reason": "Presence is with you wherever you are."
+   }
+  ]
+ },
+ "losing a child": {
+  "line": "Here are the places the Quran speaks about losing a child.",
+  "results": [
+   {
+    "ref": "12",
+    "reason": "Enduring the profound heartache of a missing child with steadfast patience."
+   },
+   {
+    "ref": "21:89-90",
+    "reason": "Supplicating for offspring and having prayers answered with mercy."
+   }
+  ]
+ },
+ "loss": {
+  "line": "Here are the places the Quran speaks about grief and loss.",
+  "results": [
+   {
+    "ref": "2:155-157",
+    "reason": "Glad tidings are given to those who patiently endure when facing trials and hardships."
+   },
+   {
+    "ref": "93",
+    "reason": "Comfort is offered through the reminder of previous care and enduring divine support."
+   },
+   {
+    "ref": "12",
+    "reason": "Patience through deep separation and sorrow is shown through the journey of a prophet."
+   }
+  ]
+ },
+ "lost my job": {
+  "line": "Here are the places the Quran speaks about finding provision and relief during hardship.",
+  "results": [
+   {
+    "ref": "65:2-3",
+    "reason": "Ways out and unexpected sustenance are provided for those who are mindful."
+   },
+   {
+    "ref": "11:6",
+    "reason": "All moving creatures on earth have their provision guaranteed by the Creator."
+   },
+   {
+    "ref": "51:22",
+    "reason": "Sustenance and what is promised to humanity are located above in heaven."
+   }
+  ]
+ },
+ "love": {
+  "line": "These are the places in the Quran where love is mentioned.",
+  "results": [
+   {
+    "ref": "3:31",
+    "reason": "Following the Messenger brings the affection of the Divine."
+   },
+   {
+    "ref": "2:165",
+    "reason": "Those who believe have the strongest affection for the Creator."
+   },
+   {
+    "ref": "5:54",
+    "reason": "A people whom the Creator loves and who love Him in return."
+   },
+   {
+    "ref": "2:222",
+    "reason": "The Creator holds affection for those who turn back and stay clean."
    }
   ]
  },
@@ -1461,6 +2558,175 @@ export const BOOK: Record<string, AskAnswer> = {
    }
   ]
  },
+ "lowering the gaze": {
+  "line": "Here are the places the Quran speaks about lowering the gaze.",
+  "results": [
+   {
+    "ref": "24:30",
+    "reason": "Instructing men to guard their modesty and lower their gaze."
+   },
+   {
+    "ref": "24:31",
+    "reason": "Instructing women to guard their modesty and lower their gaze."
+   }
+  ]
+ },
+ "lust": {
+  "line": "These are the places where the Quran speaks about guarding desires and purity.",
+  "results": [
+   {
+    "ref": "24:30-31",
+    "reason": "Directives are given to lower the gaze and protect modesty."
+   },
+   {
+    "ref": "12:33",
+    "reason": "A prophet asks for protection from the enticements of surrounding temptation."
+   },
+   {
+    "ref": "12:53",
+    "reason": "The soul is described as inclined toward temptation unless mercy intervenes."
+   },
+   {
+    "ref": "17:32",
+    "reason": "Approaching shameful desires is prohibited as a harmful path."
+   },
+   {
+    "ref": "23:5-6",
+    "reason": "Success is attributed to those who guard their private parts except with spouses."
+   }
+  ]
+ },
+ "lying": {
+  "line": "These are the places in the Quran where dishonesty and false statements are mentioned.",
+  "results": [
+   {
+    "ref": "22:30",
+    "reason": "Avoiding false statements and speaking truthfully is emphasized alongside other duties."
+   },
+   {
+    "ref": "2:42",
+    "reason": "Warning against mixing truth with falsehood or hiding the truth knowingly."
+   },
+   {
+    "ref": "16:105",
+    "reason": "Falsehood is attributed only to those who do not believe."
+   },
+   {
+    "ref": "9:119",
+    "reason": "Believers are urged to remain consistently truthful and aligned with the honest."
+   }
+  ]
+ },
+ "making a decision": {
+  "line": "Here are the places where the Quran speaks about making a decision.",
+  "results": [
+   {
+    "ref": "3:159",
+    "reason": "Consulting others and then placing complete reliance on the Divine."
+   },
+   {
+    "ref": "2:216",
+    "reason": "Not knowing which outcomes are ultimately better or worse for oneself."
+   },
+   {
+    "ref": "65:3",
+    "reason": "Sustenance and ease arriving from unexpected places for those who trust."
+   }
+  ]
+ },
+ "marriage": {
+  "line": "Here are the places the Quran speaks about marriage.",
+  "results": [
+   {
+    "ref": "30:21",
+    "reason": "Mentions tranquility, affection, and mercy placed between spouses as a sign."
+   },
+   {
+    "ref": "25:74",
+    "reason": "A supplication asking for spouses and offspring who bring comfort and joy."
+   },
+   {
+    "ref": "2:187",
+    "reason": "Describes spouses as garments for one another, symbolizing closeness and protection."
+   },
+   {
+    "ref": "24:32",
+    "reason": "Encourages supporting marriage for those who are able."
+   },
+   {
+    "ref": "2:221",
+    "reason": "Addresses values and faith in the context of marriage."
+   }
+  ]
+ },
+ "mercy of allah": {
+  "line": "Here are some places in the Quran where the mercy of Allah is mentioned.",
+  "results": [
+   {
+    "ref": "39:53",
+    "reason": "Assures that His forgiveness encompasses all wrongdoings for those who turn to Him."
+   },
+   {
+    "ref": "7:156",
+    "reason": "States that His compassion encompasses everything that exists."
+   },
+   {
+    "ref": "6:54",
+    "reason": "Notes that He has decreed compassion upon Himself for those who do wrong out of ignorance and then reform."
+   }
+  ]
+ },
+ "miscarriage": {
+  "line": "Here is where the Quran speaks about comfort during times of deep grief and loss.",
+  "results": [
+   {
+    "ref": "2:155-157",
+    "reason": "Mentions endurance during sudden loss and the reassurance given to those facing hardship."
+   },
+   {
+    "ref": "93",
+    "reason": "Offers comfort and reminds the heart that ongoing care and presence never leave."
+   }
+  ]
+ },
+ "missing someone": {
+  "line": "Here are places in the Quran that speak about holding onto hope and comfort.",
+  "results": [
+   {
+    "ref": "12:87",
+    "reason": "Instructs not to despair of relief and to hold firm to hope."
+   },
+   {
+    "ref": "12",
+    "reason": "Relates a profound story of separation, longing, and eventual joyful reunion."
+   },
+   {
+    "ref": "39:53",
+    "reason": "Reminds that mercy is vast and offers reassurance to turn back in hope."
+   }
+  ]
+ },
+ "money problems": {
+  "line": "Here are the places the Quran speaks about money problems and provision.",
+  "results": [
+   {
+    "ref": "65:2-3",
+    "reason": "Mentions that whoever is mindful of Allah receives provision from unexpected sources and sufficiency."
+   },
+   {
+    "ref": "11:6",
+    "reason": "States that every creature's sustenance is guaranteed by Allah."
+   },
+   {
+    "ref": "51:22",
+    "reason": "Reminds that provision and what is promised to you are in heaven."
+   },
+   {
+    "ref": "65:7",
+    "reason": "Notes that provision is granted according to means, and ease follows hardship."
+   }
+  ]
+ },
  "motivation": {
   "line": "Here are some places in the Quran that provide drive and encouragement.",
   "results": [
@@ -1479,6 +2745,61 @@ export const BOOK: Record<string, AskAnswer> = {
    {
     "ref": "3:200",
     "reason": "Patience, perseverance, and steadfastness are encouraged for ultimate success."
+   }
+  ]
+ },
+ "moving to a new place": {
+  "line": "Here are some places in the Quran that speak about journeys and new beginnings.",
+  "results": [
+   {
+    "ref": "11:41",
+    "reason": "It mentions calling upon Allah's name when embarking and when arriving at a destination."
+   },
+   {
+    "ref": "43:13-14",
+    "reason": "It expresses gratitude for safe transport and turning the heart back to the Creator upon settling."
+   },
+   {
+    "ref": "65:2-3",
+    "reason": "It highlights that a way out and unexpected provision are granted to those who are mindful of Allah."
+   }
+  ]
+ },
+ "my dad is sick": {
+  "line": "Here are the places the Quran speaks about asking for healing and relief.",
+  "results": [
+   {
+    "ref": "21:83-84",
+    "reason": "A prophet calls out during immense suffering and receives complete healing and mercy."
+   },
+   {
+    "ref": "26:80",
+    "reason": "A prophet acknowledges that healing comes solely from the Creator."
+   },
+   {
+    "ref": "17:82",
+    "reason": "The revelation is described as a source of healing and mercy for people."
+   },
+   {
+    "ref": "10:57",
+    "reason": "Guidance from the Creator serves as a healing for what is in the chests."
+   }
+  ]
+ },
+ "my father died": {
+  "line": "Here are the places the Quran speaks about grief and returning to Allah.",
+  "results": [
+   {
+    "ref": "2:155-157",
+    "reason": "Patient endurance when facing tragedy brings blessings and mercy."
+   },
+   {
+    "ref": "3:185",
+    "reason": "Every living soul will experience death, and rewards are given in full on the final day."
+   },
+   {
+    "ref": "29:57",
+    "reason": "Every soul will taste death, and eventually everyone returns to their Creator."
    }
   ]
  },
@@ -1503,6 +2824,53 @@ export const BOOK: Record<string, AskAnswer> = {
    }
   ]
  },
+ "my mom is sick": {
+  "line": "Here are the places the Quran speaks about asking for healing and relief.",
+  "results": [
+   {
+    "ref": "26:80",
+    "reason": "He is the one who heals when illness strikes."
+   },
+   {
+    "ref": "17:82",
+    "reason": "It brings down healing and mercy for those who believe."
+   },
+   {
+    "ref": "10:57",
+    "reason": "Guidance and healing are sent down for what rests in the chests."
+   }
+  ]
+ },
+ "my mother died": {
+  "line": "Here are the places the Quran speaks about grief and returning to Allah.",
+  "results": [
+   {
+    "ref": "2:155-157",
+    "reason": "Patient endurance brings blessings and the covering of mercy upon facing the loss of loved ones."
+   },
+   {
+    "ref": "2:156",
+    "reason": "A reminder of our ultimate return when bearing any difficult trial or tragedy."
+   },
+   {
+    "ref": "3:185",
+    "reason": "Every soul will taste mortality, and true fulfillment comes after this life concludes."
+   }
+  ]
+ },
+ "neighbors": {
+  "line": "Here are the places in the Quran where neighbors are mentioned.",
+  "results": [
+   {
+    "ref": "4:36",
+    "reason": "Instructs kindness toward both close neighbors and distant neighbors."
+   },
+   {
+    "ref": "2:83",
+    "reason": "Recalls a covenant to treat neighbors with goodness."
+   }
+  ]
+ },
  "nobody understands me": {
   "line": "Here are the places the Quran speaks about feeling completely understood and known.",
   "results": [
@@ -1513,6 +2881,107 @@ export const BOOK: Record<string, AskAnswer> = {
    {
     "ref": "2:186",
     "reason": "Assures an immediate response to every call."
+   }
+  ]
+ },
+ "nostalgia": {
+  "line": "Here is where the Quran speaks about yearning and memory.",
+  "results": [
+   {
+    "ref": "12",
+    "reason": "A life story marked by profound longing and the eventual reunion of separated loved ones."
+   },
+   {
+    "ref": "93",
+    "reason": "Comfort for someone looking back at difficult times and remembering gentle care."
+   }
+  ]
+ },
+ "old age": {
+  "line": "Here are the places the Quran speaks about old age.",
+  "results": [
+   {
+    "ref": "30:54",
+    "reason": "Describes the cycle of life from weakness to strength and back to weakness in old age."
+   },
+   {
+    "ref": "16:70",
+    "reason": "Mentions that some people reach an advanced age where they no longer know what they once knew."
+   },
+   {
+    "ref": "22:5",
+    "reason": "Notes that humans pass through various stages, including reaching the lowest state of old age."
+   },
+   {
+    "ref": "19:4",
+    "reason": "Zakariyya speaks of his advanced age, brittle bones, and graying hair when praying for a child."
+   },
+   {
+    "ref": "2:266",
+    "reason": "Uses the image of weak, elderly parents with dependent children as a metaphor for unexpected hardship."
+   }
+  ]
+ },
+ "oppression": {
+  "line": "These are the places where the Quran addresses unfair treatment and oppression.",
+  "results": [
+   {
+    "ref": "14:42",
+    "reason": "Mentions that the wrongdoer's actions are monitored until a delayed day."
+   },
+   {
+    "ref": "26:227",
+    "reason": "Exceptions are noted for those who face injustice and respond with fairness."
+   },
+   {
+    "ref": "4:148",
+    "reason": "Indicates that speaking openly of unfair treatment is permitted for those affected."
+   },
+   {
+    "ref": "42:40",
+    "reason": "States that the penalty for an injury is equal to it, while forgiveness brings reward."
+   }
+  ]
+ },
+ "orphans": {
+  "line": "Here are the places where the Quran speaks about orphans.",
+  "results": [
+   {
+    "ref": "93:9-10",
+    "reason": "Mentions early life experiences and instructs on how to treat those who have lost a parent."
+   },
+   {
+    "ref": "107",
+    "reason": "Describes the attitude of those who push away the vulnerable and neglect their care."
+   },
+   {
+    "ref": "76:8",
+    "reason": "Praises those who feed the needy despite their own desire for food."
+   },
+   {
+    "ref": "4:2",
+    "reason": "Instructs on guarding property and wealth entrusted to the care of guardians."
+   }
+  ]
+ },
+ "overthinking": {
+  "line": "Here are places in the Quran that speak about overthinking and inner worries.",
+  "results": [
+   {
+    "ref": "13:28",
+    "reason": "Hearts find deep calm and rest through the remembrance of the Creator."
+   },
+   {
+    "ref": "94:5-6",
+    "reason": "Every difficult situation comes paired with built-in ease and relief."
+   },
+   {
+    "ref": "65:2-3",
+    "reason": "Solutions and provision appear unexpectedly for those who rely on Allah."
+   },
+   {
+    "ref": "2:286",
+    "reason": "No soul is burdened beyond its capacity to bear."
    }
   ]
  },
@@ -1534,6 +3003,57 @@ export const BOOK: Record<string, AskAnswer> = {
    {
     "ref": "2:286",
     "reason": "Assures that no soul is burdened beyond its capacity to endure."
+   }
+  ]
+ },
+ "panic": {
+  "line": "Here are places in the Quran that speak about finding calm in distress.",
+  "results": [
+   {
+    "ref": "94",
+    "reason": "This surah speaks of relief following distress and the easing of heavy burdens."
+   },
+   {
+    "ref": "13:28",
+    "reason": "Hearts find tranquility through the remembrance of the Divine."
+   },
+   {
+    "ref": "65:2-3",
+    "reason": "A way out and unexpected provision are promised to those mindful of their Creator."
+   },
+   {
+    "ref": "2:286",
+    "reason": "No soul is burdened beyond what it can bear."
+   }
+  ]
+ },
+ "parents": {
+  "line": "Here are the places in the Quran that speak about parents.",
+  "results": [
+   {
+    "ref": "17:23-24",
+    "reason": "Emphasizes absolute kindness, respect, and compassionate prayer for those who raised you."
+   },
+   {
+    "ref": "31:14",
+    "reason": "Highlights the immense physical hardship and enduring care mothers experience during upbringing."
+   },
+   {
+    "ref": "46:15",
+    "reason": "Urges gratitude toward those who raised you, especially as one reaches maturity and adulthood."
+   }
+  ]
+ },
+ "patience": {
+  "line": "Here are the places the Quran speaks about patience.",
+  "results": [
+   {
+    "ref": "2:153",
+    "reason": "Ease accompanies every hardship faced with endurance."
+   },
+   {
+    "ref": "3:200",
+    "reason": "Endurance and perseverance bring ultimate success."
    }
   ]
  },
@@ -1562,6 +3082,48 @@ export const BOOK: Record<string, AskAnswer> = {
    }
   ]
  },
+ "poverty": {
+  "line": "Here is where the Quran speaks about sustenance, need, and hardship.",
+  "results": [
+   {
+    "ref": "65:2-3",
+    "reason": "Mentions provision from unexpected sources for those who are mindful of their creator."
+   },
+   {
+    "ref": "11:6",
+    "reason": "States that every creature's sustenance is guaranteed and known."
+   },
+   {
+    "ref": "51:22",
+    "reason": "Points to the sky as the source of provisions and what is promised."
+   },
+   {
+    "ref": "65:7",
+    "reason": "Describes how provisions vary and that relief is given according to capacity."
+   }
+  ]
+ },
+ "pregnancy": {
+  "line": "These places in the Quran speak about the journey of pregnancy and motherhood.",
+  "results": [
+   {
+    "ref": "31:14",
+    "reason": "Mentions carrying a child through increasing weakness and hardship."
+   },
+   {
+    "ref": "46:15",
+    "reason": "Describes the immense physical strain of carrying and nursing offspring."
+   },
+   {
+    "ref": "22:5",
+    "reason": "Speaks of stages of creation and incomplete development in the womb."
+   },
+   {
+    "ref": "13:8",
+    "reason": "States that the divine knows what every female womb carries and absorbs."
+   }
+  ]
+ },
  "pride": {
   "line": "Here are the places where the Quran speaks about pride.",
   "results": [
@@ -1580,6 +3142,40 @@ export const BOOK: Record<string, AskAnswer> = {
    {
     "ref": "16:23",
     "reason": "States that the divine dislike for the arrogant is clear."
+   }
+  ]
+ },
+ "provision": {
+  "line": "Here are the places the Quran speaks about provision.",
+  "results": [
+   {
+    "ref": "65:2-3",
+    "reason": "Ways out and unexpected sustenance are provided for those who are mindful."
+   },
+   {
+    "ref": "11:6",
+    "reason": "All living creatures on Earth rely entirely on sustenance provided."
+   }
+  ]
+ },
+ "raising children": {
+  "line": "Here are some places where the Quran speaks about raising children.",
+  "results": [
+   {
+    "ref": "25:74",
+    "reason": "A prayer for family life to be a source of comfort."
+   },
+   {
+    "ref": "31:12-19",
+    "reason": "Wise advice given to a son regarding faith and character."
+   },
+   {
+    "ref": "66:6",
+    "reason": "Protecting oneself and those in one's care from harm."
+   },
+   {
+    "ref": "18:46",
+    "reason": "Reflections on offspring and lasting good deeds."
    }
   ]
  },
@@ -1608,6 +3204,103 @@ export const BOOK: Record<string, AskAnswer> = {
    }
   ]
  },
+ "relying on allah": {
+  "line": "Here is where the Quran speaks about placing your trust in Allah.",
+  "results": [
+   {
+    "ref": "65:3",
+    "reason": "Sustenance and security are promised to those who rely entirely upon the Almighty."
+   },
+   {
+    "ref": "3:159",
+    "reason": "Believers are instructed to place their affairs in Allah's hands after taking action."
+   },
+   {
+    "ref": "9:51",
+    "reason": "Believers are reminded that only what has been decreed for them can ever happen."
+   }
+  ]
+ },
+ "repentance": {
+  "line": "Here are the places the Quran speaks about turning back in repentance.",
+  "results": [
+   {
+    "ref": "39:53",
+    "reason": "A call to never despair, as the source of all forgiveness embraces every wrong."
+   },
+   {
+    "ref": "4:110",
+    "reason": "Finding forgiveness and mercy after seeking it following a misstep."
+   },
+   {
+    "ref": "25:70",
+    "reason": "The promise that wrong actions are replaced with good deeds for those who return."
+   },
+   {
+    "ref": "3:135",
+    "reason": "The description of those who quickly seek forgiveness upon realizing a mistake."
+   }
+  ]
+ },
+ "revenge": {
+  "line": "Here are the places where the Quran speaks about responding to harm.",
+  "results": [
+   {
+    "ref": "42:40",
+    "reason": "Equates responding to harm with an equal countermeasure, though pardoning brings a reward from Allah."
+   },
+   {
+    "ref": "16:126",
+    "reason": "Permits retaliating with the exact measure of harm received, but notes that patience is better."
+   },
+   {
+    "ref": "2:194",
+    "reason": "Directs a proportional response when attacked, coupled with mindfulness of Allah."
+   },
+   {
+    "ref": "3:134",
+    "reason": "Praises those who hold back their anger and pardon others."
+   },
+   {
+    "ref": "41:34",
+    "reason": "Advises repelling hostility with what is better, turning an enemy into a close friend."
+   }
+  ]
+ },
+ "rizq": {
+  "line": "These are the places where the Quran speaks about provision.",
+  "results": [
+   {
+    "ref": "65:2-3",
+    "reason": "Mindfulness brings unexpected sustenance from places not anticipated."
+   },
+   {
+    "ref": "11:6",
+    "reason": "Every living creature depends on sustenance guaranteed by the Creator."
+   },
+   {
+    "ref": "51:22",
+    "reason": "Sustenance and everything promised are found above."
+   }
+  ]
+ },
+ "sabr": {
+  "line": "Here are some of the places the Quran speaks about patience.",
+  "results": [
+   {
+    "ref": "94:5-6",
+    "reason": "Hardship is consistently paired with ease."
+   },
+   {
+    "ref": "2:153",
+    "reason": "Perseverance is supported through patience and prayer."
+   },
+   {
+    "ref": "3:200",
+    "reason": "Believers are urged to persevere, outlast, and remain steadfast together."
+   }
+  ]
+ },
  "sadness": {
   "line": "Here are some places in the Quran that speak about sadness.",
   "results": [
@@ -1622,6 +3315,44 @@ export const BOOK: Record<string, AskAnswer> = {
    {
     "ref": "93",
     "reason": "Assurance is offered that the Creator has not forsaken or forgotten through difficult times."
+   }
+  ]
+ },
+ "school": {
+  "line": "Here are the places where the Quran speaks about seeking knowledge and learning.",
+  "results": [
+   {
+    "ref": "96:1-5",
+    "reason": "The opening words commanded reading and taught humanity what was not known."
+   },
+   {
+    "ref": "20:114",
+    "reason": "A prayer is taught to ask for an increase in knowledge."
+   },
+   {
+    "ref": "58:11",
+    "reason": "Those who have been given knowledge are raised in rank."
+   },
+   {
+    "ref": "39:9",
+    "reason": "A question is raised asking whether those who know and those who do not know are equal."
+   }
+  ]
+ },
+ "seeking knowledge": {
+  "line": "Here are the places where the Quran speaks about seeking knowledge.",
+  "results": [
+   {
+    "ref": "20:114",
+    "reason": "A request to be granted an increase in knowledge."
+   },
+   {
+    "ref": "58:11",
+    "reason": "The status of those who have been given knowledge and faith is elevated."
+   },
+   {
+    "ref": "39:9",
+    "reason": "A rhetorical question asking whether those who know and those who do not know are equal."
    }
   ]
  },
@@ -1663,6 +3394,86 @@ export const BOOK: Record<string, AskAnswer> = {
    }
   ]
  },
+ "siblings": {
+  "line": "Here are some of the places in the Quran where siblings are mentioned.",
+  "results": [
+   {
+    "ref": "12",
+    "reason": "The complex dynamics, tests, and eventual reconciliation among a large group of brothers."
+   },
+   {
+    "ref": "20:29-32",
+    "reason": "A request for a brother to be appointed as a helper and partner in a mission."
+   },
+   {
+    "ref": "28:11",
+    "reason": "A sister keeping a watchful eye on her infant brother's whereabouts in a time of danger."
+   },
+   {
+    "ref": "5:27-32",
+    "reason": "The tragic outcome of conflict between the two sons of Adam."
+   },
+   {
+    "ref": "4:11-12",
+    "reason": "Guidance regarding inheritance shares distributed among brothers and sisters."
+   }
+  ]
+ },
+ "sickness": {
+  "line": "These are the places in the Quran that speak about healing and illness.",
+  "results": [
+   {
+    "ref": "26:80",
+    "reason": "Mentions the One who brings healing during times of illness."
+   },
+   {
+    "ref": "17:82",
+    "reason": "Describes what is sent down as healing and mercy."
+   },
+   {
+    "ref": "10:57",
+    "reason": "Speaks of guidance and a healing for what is in the chests."
+   }
+  ]
+ },
+ "social media": {
+  "line": "Here is where the Quran speaks about speaking and gathering among people.",
+  "results": [
+   {
+    "ref": "49:11-12",
+    "reason": "Warns against mockery, suspicion, gossip, and speaking ill of others."
+   },
+   {
+    "ref": "49:6",
+    "reason": "Urges verifying news and reports before accepting or spreading them."
+   },
+   {
+    "ref": "24:11-19",
+    "reason": "Addresses the rapid spread of false rumors and unverified accusations."
+   },
+   {
+    "ref": "33:70",
+    "reason": "Calls for mindful, upright speech at all times."
+   }
+  ]
+ },
+ "someone died": {
+  "line": "Here are the places the Quran speaks about grief and loss.",
+  "results": [
+   {
+    "ref": "2:155-157",
+    "reason": "Brings glad tidings to those who endure difficult trials with patience and perseverance."
+   },
+   {
+    "ref": "93",
+    "reason": "Assures that the Creator neither abandons nor forsakes through changing seasons."
+   },
+   {
+    "ref": "12",
+    "reason": "Relates profound human sorrow and the beautiful patience maintained through deep separation."
+   }
+  ]
+ },
  "someone hurt me": {
   "line": "Here are places where the Quran speaks about responding to mistreatment.",
   "results": [
@@ -1677,6 +3488,61 @@ export const BOOK: Record<string, AskAnswer> = {
    {
     "ref": "16:90",
     "reason": "Absolute justice, goodness, and generosity toward others are commanded."
+   }
+  ]
+ },
+ "speaking the truth": {
+  "line": "Here are some of the places where the Quran speaks about speaking the truth.",
+  "results": [
+   {
+    "ref": "33:70",
+    "reason": "Instructs those who believe to remain conscious of their Creator and always speak with honesty."
+   },
+   {
+    "ref": "9:119",
+    "reason": "Urges believers to stay mindful and remain consistently in the company of those who are truthful."
+   },
+   {
+    "ref": "4:135",
+    "reason": "Calls for upholding justice and bearing true witness, even if it goes against oneself or loved ones."
+   },
+   {
+    "ref": "16:90",
+    "reason": "Commands upholding justice and doing good, while prohibiting dishonesty and wrongdoing."
+   }
+  ]
+ },
+ "spouse": {
+  "line": "Here are the places in the Quran where spouses are mentioned.",
+  "results": [
+   {
+    "ref": "30:21",
+    "reason": "Describes tranquility, love, and mercy found in companionship."
+   },
+   {
+    "ref": "25:74",
+    "reason": "Includes a prayer for spouses and descendants to be a source of comfort."
+   },
+   {
+    "ref": "2:187",
+    "reason": "Describes spouses as a garment for one another."
+   }
+  ]
+ },
+ "starting something new": {
+  "line": "These are the places where the Quran speaks about beginning anew and finding ease.",
+  "results": [
+   {
+    "ref": "94",
+    "reason": "This surah speaks of hardship being accompanied by ease and lifting burdens."
+   },
+   {
+    "ref": "65:2-3",
+    "reason": "These verses mention a way out and unexpected provision for those who are mindful."
+   },
+   {
+    "ref": "1",
+    "reason": "This opening chapter begins by praising the Sustainer and asking for the straight path."
    }
   ]
  },
@@ -1701,6 +3567,116 @@ export const BOOK: Record<string, AskAnswer> = {
    }
   ]
  },
+ "studying": {
+  "line": "Here are places where the Quran speaks about seeking knowledge and divine help in learning.",
+  "results": [
+   {
+    "ref": "20:114",
+    "reason": "A prayer to increase in knowledge."
+   },
+   {
+    "ref": "96:1-5",
+    "reason": "The very first revelation emphasizes reading, the pen, and what humans did not know."
+   },
+   {
+    "ref": "20:25-28",
+    "reason": "A prayer for clarity of speech and an open heart."
+   },
+   {
+    "ref": "58:11",
+    "reason": "Those who are given knowledge are raised in rank."
+   }
+  ]
+ },
+ "success": {
+  "line": "Here are some of the places where the Quran speaks about success.",
+  "results": [
+   {
+    "ref": "23:1-10",
+    "reason": "These passages describe the qualities of believers who attain ultimate fulfillment."
+   },
+   {
+    "ref": "91:9-10",
+    "reason": "This verse highlights that inner purification leads to achievement."
+   },
+   {
+    "ref": "3:185",
+    "reason": "This reminder points out that true triumph lies in being spared the Fire and entering paradise."
+   }
+  ]
+ },
+ "tawakkul": {
+  "line": "Here are places in the Quran where trusting in Allah is mentioned.",
+  "results": [
+   {
+    "ref": "65:3",
+    "reason": "Sufficiency is promised for everyone who relies completely upon Allah."
+   },
+   {
+    "ref": "3:159",
+    "reason": "Believers are instructed to place their trust in Allah after making a decision."
+   },
+   {
+    "ref": "9:51",
+    "reason": "Believers are reminded that nothing can happen except what has been decreed."
+   }
+  ]
+ },
+ "tawbah": {
+  "line": "Here are the places the Quran speaks about turning back in repentance.",
+  "results": [
+   {
+    "ref": "39:53",
+    "reason": "An invitation to turn back from wrongdoing because all shortcomings can be covered."
+   },
+   {
+    "ref": "4:110",
+    "reason": "Finding that turning back leads to grace for those who correct their wrongs."
+   },
+   {
+    "ref": "25:70",
+    "reason": "Turning back alongside correct action leads to wrongdoing being replaced by goodness."
+   }
+  ]
+ },
+ "temptation": {
+  "line": "Here are the places the Quran speaks about temptation.",
+  "results": [
+   {
+    "ref": "12:33",
+    "reason": "Seeking refuge from the pull of persistent enticement."
+   },
+   {
+    "ref": "12:53",
+    "reason": "Acknowledging the soul's inclination towards wrongdoing."
+   },
+   {
+    "ref": "7:200-201",
+    "reason": "Seeking protection from whispers when negative impulses arise."
+   }
+  ]
+ },
+ "tests from allah": {
+  "line": "Here are some places in the Quran that speak about tests from Allah.",
+  "results": [
+   {
+    "ref": "2:155",
+    "reason": "Mentions being tested through fear, hunger, loss of wealth, lives, and crops."
+   },
+   {
+    "ref": "29:2-3",
+    "reason": "States that people will be tested so those who are truthful and those who lie become known."
+   },
+   {
+    "ref": "67:2",
+    "reason": "Explains that life and death were created to test who is best in deeds."
+   },
+   {
+    "ref": "2:216",
+    "reason": "Notes that people may dislike something that is ultimately good for them."
+   }
+  ]
+ },
  "thankful": {
   "line": "Here are some places where the Quran speaks about gratitude and its rewards.",
   "results": [
@@ -1711,6 +3687,179 @@ export const BOOK: Record<string, AskAnswer> = {
    {
     "ref": "55",
     "reason": "Repeatedly asks which of the countless blessings bestowed will be denied."
+   }
+  ]
+ },
+ "the poor": {
+  "line": "Here are some of the places in the Quran that speak about the poor.",
+  "results": [
+   {
+    "ref": "93:9-10",
+    "reason": "Instructs how to treat those who ask for help and those who have nothing."
+   },
+   {
+    "ref": "107",
+    "reason": "Describes the attitude of those who neglect the hungry and fail to offer assistance."
+   },
+   {
+    "ref": "76:8",
+    "reason": "Mentions those who share their food out of love for the Creator with the needy."
+   },
+   {
+    "ref": "2:274",
+    "reason": "Describes the reward for those who give quietly and openly day and night to those in need."
+   }
+  ]
+ },
+ "time": {
+  "line": "Here is how the Quran addresses the passage of time.",
+  "results": [
+   {
+    "ref": "103",
+    "reason": "Emphasizes that all people are in loss except those who hold to faith, truth, and patience."
+   },
+   {
+    "ref": "10:5",
+    "reason": "Mentions the creation of the sun and moon and the calculation of years and time."
+   },
+   {
+    "ref": "17:12",
+    "reason": "Describes the alternation of night and day as signs of time given by the Creator."
+   },
+   {
+    "ref": "78:10-11",
+    "reason": "Designates the night for rest and the day for work as part of the natural rhythm."
+   },
+   {
+    "ref": "30:54-55",
+    "reason": "Reflects on the stages of human life and how time passes swiftly in worldly existence."
+   }
+  ]
+ },
+ "travel": {
+  "line": "Here are the places in the Quran where travelling is mentioned.",
+  "results": [
+   {
+    "ref": "43:13-14",
+    "reason": "Mentions remembering a specific phrase of gratitude when settling onto mounts for journeys."
+   },
+   {
+    "ref": "11:41",
+    "reason": "Records a specific invocation to recite when embarking on a ship and when anchoring."
+   }
+  ]
+ },
+ "trials": {
+  "line": "Here are the places the Quran speaks about trials.",
+  "results": [
+   {
+    "ref": "2:155",
+    "reason": "Testing human life through hunger, loss of property, and loss of life."
+   },
+   {
+    "ref": "29:2-3",
+    "reason": "Stating that people will be tested to distinguish those who are truthful."
+   },
+   {
+    "ref": "67:2",
+    "reason": "Mentioning that life and death were created to test who is best in deed."
+   }
+  ]
+ },
+ "trust": {
+  "line": "Here are the places in the Quran that speak about relying on Allah.",
+  "results": [
+   {
+    "ref": "65:3",
+    "reason": "Allah provides for those who rely upon Him and fulfills their affairs."
+   },
+   {
+    "ref": "3:159",
+    "reason": "Believers are encouraged to rely on Allah after making their decisions."
+   },
+   {
+    "ref": "9:51",
+    "reason": "Nothing will happen to us except what Allah has decreed, so let the believers put their trust in Him."
+   }
+  ]
+ },
+ "trust in allah": {
+  "line": "Here are the places where the Quran speaks about relying completely on Allah.",
+  "results": [
+   {
+    "ref": "65:3",
+    "reason": "Sustenance and sufficiency are promised to those who place their total reliance on the Creator."
+   },
+   {
+    "ref": "3:159",
+    "reason": "Believers are advised to make their decisions and then place their full confidence in Allah."
+   },
+   {
+    "ref": "9:51",
+    "reason": "The faithful are reminded that only what has been decreed for them will ever happen."
+   }
+  ]
+ },
+ "unemployment": {
+  "line": "Here is where the Quran speaks about sustenance, provision, and trusting in difficult times.",
+  "results": [
+   {
+    "ref": "65:2-3",
+    "reason": "Describes how provisions come from unexpected sources for those who are mindful."
+   },
+   {
+    "ref": "11:6",
+    "reason": "States that every creature's sustenance is guaranteed and known."
+   },
+   {
+    "ref": "51:22",
+    "reason": "Reminds that sustenance and what is promised are written above."
+   },
+   {
+    "ref": "29:60",
+    "reason": "Notes how many creatures carry no provision, yet sustenance is provided to them and others."
+   }
+  ]
+ },
+ "waiting": {
+  "line": "Here are the places the Quran speaks about patience and perseverance.",
+  "results": [
+   {
+    "ref": "94:5-6",
+    "reason": "Difficulty is accompanied by ease."
+   },
+   {
+    "ref": "2:153",
+    "reason": "Help is promised through steadfastness and prayer."
+   },
+   {
+    "ref": "3:200",
+    "reason": "Believers are urged to remain patient and steadfast."
+   }
+  ]
+ },
+ "wasting time": {
+  "line": "Here is where the Quran speaks about time and its value.",
+  "results": [
+   {
+    "ref": "103",
+    "reason": "Emphasizes that humanity is in loss regarding time, except those who do good deeds."
+   },
+   {
+    "ref": "23:1-3",
+    "reason": "Describes the successful as those who turn away from meaningless talk and activities."
+   },
+   {
+    "ref": "18:45-46",
+    "reason": "Reminds that worldly life resembles fleeting rain that fades away, while lasting deeds matter most."
+   },
+   {
+    "ref": "57:20",
+    "reason": "Describes earthly existence as a temporary illusion compared to the ultimate reality to come."
+   },
+   {
+    "ref": "79:34-41",
+    "reason": "Contrasts the outcome of preferring worldly preoccupations over mindfulness of the ultimate meeting."
    }
   ]
  },
@@ -1735,6 +3884,90 @@ export const BOOK: Record<string, AskAnswer> = {
    }
   ]
  },
+ "wealth": {
+  "line": "These are the places in the Quran that speak about wealth and worldly possessions.",
+  "results": [
+   {
+    "ref": "2:261-262",
+    "reason": "Giving wealth away in support of others brings multiple returns."
+   },
+   {
+    "ref": "65:2-3",
+    "reason": "Provisions come from unexpected sources for those who are mindful."
+   },
+   {
+    "ref": "17:35",
+    "reason": "Fairness and accuracy in measuring and weighing are emphasized in transactions."
+   },
+   {
+    "ref": "57:20",
+    "reason": "Life on earth resembles temporary growth followed by decay."
+   },
+   {
+    "ref": "2:275-281",
+    "reason": "Commercial transactions are permitted while transactions involving interest are distinguished."
+   }
+  ]
+ },
+ "why does allah test us": {
+  "line": "Here are the places the Quran speaks about being tested.",
+  "results": [
+   {
+    "ref": "29:2-3",
+    "reason": "People are tested to show who is truthful and who is not."
+   },
+   {
+    "ref": "2:155",
+    "reason": "Believers face trials through fear, hunger, loss of wealth, lives, and crops."
+   },
+   {
+    "ref": "67:2",
+    "reason": "Life and death were created to show whose deeds are best."
+   }
+  ]
+ },
+ "will allah forgive me": {
+  "line": "Here are the places the Quran speaks about forgiveness.",
+  "results": [
+   {
+    "ref": "39:53",
+    "reason": "It mentions that everything can be forgiven completely."
+   },
+   {
+    "ref": "4:110",
+    "reason": "It describes seeking forgiveness and finding grace."
+   },
+   {
+    "ref": "25:70",
+    "reason": "It speaks of turning in repentance and changing misdeeds into good."
+   },
+   {
+    "ref": "42:30",
+    "reason": "It notes that many misdeeds are pardoned."
+   }
+  ]
+ },
+ "work": {
+  "line": "Here are the places in the Quran that speak about work and earning.",
+  "results": [
+   {
+    "ref": "62:10",
+    "reason": "Scattering across the land to seek provision after prayer is mentioned."
+   },
+   {
+    "ref": "17:35",
+    "reason": "Measuring with a fair balance and weighing with correct scales is commanded."
+   },
+   {
+    "ref": "83:1-3",
+    "reason": "Defrauding others in measurements and weights is addressed."
+   },
+   {
+    "ref": "53:39-41",
+    "reason": "A person is only entitled to what they strive for, and their effort will be seen."
+   }
+  ]
+ },
  "worry": {
   "line": "Here are the places the Quran speaks about relief from worry.",
   "results": [
@@ -1753,6 +3986,27 @@ export const BOOK: Record<string, AskAnswer> = {
    {
     "ref": "2:286",
     "reason": "A prayer affirming that no soul is burdened beyond its capacity."
+   }
+  ]
+ },
+ "youth": {
+  "line": "Here are the places where the Quran mentions youth and young people.",
+  "results": [
+   {
+    "ref": "18:9-18",
+    "reason": "A group of young believers sought refuge in a cave and were protected."
+   },
+   {
+    "ref": "21:60",
+    "reason": "A young man spoke out against the idols of his people."
+   },
+   {
+    "ref": "12:23-24",
+    "reason": "A young man faced a test of character and remained steadfast."
+   },
+   {
+    "ref": "28:14",
+    "reason": "A young man reached his full strength and maturity, endowed with wisdom."
    }
   ]
  }
