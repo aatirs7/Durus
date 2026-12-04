@@ -375,6 +375,18 @@ export const cardSuspensions = pgTable(
   ],
 );
 
+/*
+  Search answers from the AI, kept for good: once anyone asks a question,
+  everyone after them gets the same answer straight from here. Keyed by the
+  normalised question (lib/quran/ask.ts normalizeQuery). Delete a row to have
+  that question asked again.
+*/
+export const askAnswers = pgTable("ask_answers", {
+  q: text("q").primaryKey(),
+  answer: jsonb("answer").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
 export type Lesson = typeof lessons.$inferSelect;
 export type Card = typeof cards.$inferSelect;
 export type CardState = typeof cardStates.$inferSelect;
