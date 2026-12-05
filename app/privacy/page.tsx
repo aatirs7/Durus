@@ -19,7 +19,7 @@ import { CONTACT_EMAIL } from "@/lib/contact";
 */
 
 /* Bump when the substance changes, not when the wording is tidied. */
-const UPDATED = "21 November 2026";
+const UPDATED = "4 December 2026";
 
 export const metadata: Metadata = {
   title: "Privacy, Durus",
@@ -81,11 +81,26 @@ export default function PrivacyPage() {
           sent to the Durus server, which asks an AI service to suggest places in
           the Quran: <strong>Google Gemini</strong>, or <strong>Groq</strong> if
           Gemini is unavailable. Only the search text is sent, never your name,
-          email or account. Answers are kept on the server for up to a day so the
-          same question is not asked twice. Google may use text sent to its free
+          email or account. Answers are kept on the server, with nothing to say
+          who asked, so the same question is answered at once next time. Google may use text sent to its free
           service to improve its products, so do not type personal details into
           Search. Searches for a surah, a juz or an ayah number are answered on
           your phone and are not sent.
+        </P>
+      </Section>
+
+      <Section title="Microphone">
+        <P>
+          Durus uses the microphone only while you ask it to listen, and stops
+          when you stop. <strong>Reciting</strong> (finding an ayah by reciting
+          it, following along in the reader, and practising from memory) is
+          heard and checked entirely on your phone by Tilawa; no recording is
+          kept and no audio leaves your phone. Its model is a one-time download
+          you choose to make. <strong>Speaking a search</strong> turns your
+          words into text with Apple&apos;s speech recognition, on your phone
+          where it supports that, otherwise through Apple under Apple&apos;s
+          privacy policy. Only the resulting text is used, as a typed search
+          would be.
         </P>
       </Section>
 
