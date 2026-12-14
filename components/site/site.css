@@ -12,7 +12,7 @@
 */
 
 html[data-look="flower"],
-html:not([data-look]) {
+html:not([data-look]):has(.site) {
   --paper: #dcdaee;
   --surface: #fbf7f2;
   --surface-sunk: #d2cfe6;
@@ -64,25 +64,24 @@ html[data-look="light"] {
   --verdigris: #34705f;
   --clay: #9c454d;
   --saffron: #9c6f1e;
-  /* A day sky (the onboarding's Read hour) settling into paper. */
-  --sky-top: #bfd6f2;
-  --sky-mid: #dce8f2;
-  --sky-low: #f6f4ef;
-  /* The meadow in the Light palette's own inks, washed. */
-  --m0: #fcfbf8;
-  --m1: #b9c8e6;
-  --m2: #e6c2c5;
-  --m3: #7f95c6;
-  --m4: #ecd3a9;
-  --m5: #b7d3c8;
-  --stem: #5d8a74;
-  --heart: #9c6f1e;
-  --pollen: #f3e6c4;
-  --bell: #2a4a8b;
-  --p0: #e3e9f5;
-  --p1: #e6c2c5;
-  --p2: #c9d6ee;
-  --p3: #ecd3a9;
+  /* A day sky settling into paper, and the meadow in the Light palette's own inks, washed. */
+  --sky-top: color-mix(in srgb, var(--lapis) 26%, var(--paper));
+  --sky-mid: color-mix(in srgb, var(--lapis) 11%, var(--paper));
+  --sky-low: var(--paper);
+  --m0: var(--surface);
+  --m1: color-mix(in srgb, var(--lapis) 30%, var(--surface));
+  --m2: color-mix(in srgb, var(--clay) 30%, var(--surface));
+  --m3: color-mix(in srgb, var(--lapis) 62%, var(--surface));
+  --m4: color-mix(in srgb, var(--saffron) 38%, var(--surface));
+  --m5: color-mix(in srgb, var(--verdigris) 32%, var(--surface));
+  --stem: color-mix(in srgb, var(--verdigris) 78%, var(--surface));
+  --heart: var(--saffron);
+  --pollen: color-mix(in srgb, var(--saffron) 22%, var(--surface));
+  --bell: var(--lapis);
+  --p0: var(--lapis-wash);
+  --p1: color-mix(in srgb, var(--clay) 30%, var(--surface));
+  --p2: color-mix(in srgb, var(--lapis) 24%, var(--surface));
+  --p3: color-mix(in srgb, var(--saffron) 38%, var(--surface));
   --tiles: 0;
   --frame: #1e2437;
   --glass-edge: rgba(255, 255, 255, 0.7);
@@ -103,25 +102,24 @@ html[data-look="dark"] {
   --verdigris: #6fb6a4;
   --clay: #d4868c;
   --saffron: #d6ac5e;
-  /* The night sky of the prayer widget before Fajr, settling into the page. */
-  --sky-top: #1b1f45;
-  --sky-mid: #1a1e33;
-  --sky-low: #131722;
-  /* The garden's colours, dimmed for the night. */
-  --m0: #d9d4c7;
-  --m1: #9d8fc9;
-  --m2: #c99aa6;
-  --m3: #6f62b8;
-  --m4: #d6ac5e;
-  --m5: #7fa0dc;
-  --stem: #4f7a63;
-  --heart: #d6ac5e;
-  --pollen: #e9e1c2;
-  --bell: #3d3480;
-  --p0: #a2a9b8;
-  --p1: #d4868c;
-  --p2: #7fa0dc;
-  --p3: #6b7385;
+  /* A night sky settling into the page, and the meadow in the Dark palette's own inks. */
+  --sky-top: color-mix(in srgb, var(--lapis) 20%, var(--paper));
+  --sky-mid: color-mix(in srgb, var(--lapis) 8%, var(--paper));
+  --sky-low: var(--paper);
+  --m0: color-mix(in srgb, var(--ink) 88%, var(--paper));
+  --m1: color-mix(in srgb, var(--lapis) 78%, var(--paper));
+  --m2: color-mix(in srgb, var(--clay) 85%, var(--paper));
+  --m3: color-mix(in srgb, var(--lapis) 55%, var(--paper));
+  --m4: var(--saffron);
+  --m5: color-mix(in srgb, var(--verdigris) 78%, var(--paper));
+  --stem: color-mix(in srgb, var(--verdigris) 55%, var(--paper));
+  --heart: var(--saffron);
+  --pollen: color-mix(in srgb, var(--saffron) 35%, var(--ink));
+  --bell: color-mix(in srgb, var(--lapis) 45%, var(--paper));
+  --p0: var(--ink-soft);
+  --p1: var(--clay);
+  --p2: var(--lapis);
+  --p3: var(--ink-faint);
   --tiles: 0;
   --frame: #0b0e15;
   --glass-edge: rgba(255, 255, 255, 0.12);
@@ -130,7 +128,7 @@ html[data-look="dark"] {
 }
 
 @media (prefers-color-scheme: dark) {
-  html:not([data-look]) {
+  html:not([data-look]):has(.site) {
     --paper: #131722;
     --surface: #1b2130;
     --surface-sunk: #232a3b;
@@ -623,19 +621,28 @@ html:has(.site) body {
 
 /* ---------- Hero ---------- */
 
+/*
+  The hero's flowers stand in a band at its foot, sized to the screen, and
+  the words always end above that band, so on a short screen the hero grows
+  rather than letting the flowers climb into the buttons.
+*/
 .hero {
+  --band: clamp(160px, 25svh, 280px);
   position: relative;
-  height: 100svh;
-  min-height: 640px;
-  max-height: 1100px;
+  min-height: min(100svh, 1100px);
   overflow: hidden;
   isolation: isolate;
+}
+.hero .garden__meadow {
+  top: auto;
+  height: var(--band);
+  container-type: size;
 }
 .hero .garden .st {
   --fs: 1.2;
 }
 .hero .wrap {
-  height: 100%;
+  padding-bottom: calc(var(--band) + 16px);
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   align-items: start;
@@ -655,6 +662,8 @@ html:has(.site) body {
   justify-self: end;
   align-self: start;
   margin-top: -12px;
+  /* The phone stands in the flowers, as the words do not. */
+  margin-bottom: calc(var(--band) * -1);
 }
 .st--t2,
 .st--t3 {
@@ -680,7 +689,7 @@ html:has(.site) body {
 }
 @media (max-width: 640px) {
   .hero {
-    min-height: 600px;
+    --band: clamp(150px, 26svh, 220px);
   }
   .hero .garden .st {
     --fs: 1;
@@ -742,6 +751,18 @@ html:has(.site) body {
   position: relative;
   padding-block: clamp(96px, 12vw, 150px);
   overflow: hidden;
+}
+/* On a wide screen every section holds a whole screen, so the next one never peeks in. */
+@media (min-width: 1024px) {
+  .sec {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .sec > .wrap {
+    width: 100%;
+  }
 }
 .sec--band {
   background: color-mix(in srgb, var(--surface-sunk) 55%, var(--paper));
@@ -877,11 +898,11 @@ html[data-look="dark"] .screen__breath {
   --sky-low: #f3dccf;
 }
 html[data-look="flower"] .screen .garden,
-html:not([data-look]) .screen .garden {
+html:not([data-look]):has(.site) .screen .garden {
   display: block;
 }
 html[data-look="flower"] .screen__breath,
-html:not([data-look]) .screen__breath {
+html:not([data-look]):has(.site) .screen__breath {
   display: none;
 }
 .screen .garden__tiles {
@@ -1248,6 +1269,73 @@ html:not([data-look]) .screen__breath {
   place-items: center;
 }
 
+.rd-top {
+  grid-template-columns: 40px 1fr 40px;
+  gap: 8px;
+}
+.rd-pill {
+  justify-self: center;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 20px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 500;
+}
+.rd-ayah .wbw {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+  gap: 12px 10px;
+  direction: ltr;
+}
+.rd-ayah .wbw__w {
+  padding: 0;
+  max-width: 140px;
+}
+.rd-ayah .wbw__w .quran {
+  font-size: 22px;
+  line-height: 56px;
+  margin-bottom: 2px;
+}
+.qb {
+  position: absolute;
+  left: 18px;
+  bottom: 26px;
+  height: 56px;
+  border-radius: 28px;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  z-index: 3;
+}
+.qb__b {
+  height: 44px;
+  min-width: 44px;
+  border-radius: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.qb__b--wide {
+  padding: 0 10px;
+}
+.qb__b--on {
+  background: var(--lapis-wash);
+}
+.qb__b--layer {
+  background: var(--lapis);
+  color: var(--paper);
+  padding: 0 14px;
+}
+
 /* Learn */
 .ln {
   flex: 1;
@@ -1443,13 +1531,22 @@ html:not([data-look]) .screen__breath {
   color: var(--ink-soft);
 }
 .bk-prayers b {
-  font-size: 14px;
+  font-size: 12px;
+  line-height: 15px;
   font-weight: 500;
-  color: var(--ink);
+  color: var(--ink-soft);
+}
+.bk-prayers b[data-done="true"] {
+  color: var(--verdigris);
 }
 .bk-prayers time {
-  font-family: var(--font-plex-mono), monospace;
-  font-size: 12px;
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 500;
+  color: var(--ink-faint);
+}
+.bk-prayers time[data-next="true"] {
+  color: var(--lapis);
 }
 .bk-dot {
   width: 22px;
@@ -1463,6 +1560,9 @@ html:not([data-look]) .screen__breath {
   background: var(--verdigris);
   border-color: var(--verdigris);
   color: var(--paper);
+}
+.bk-dot[data-v="0.5"] {
+  border-color: var(--verdigris);
 }
 .bk-dot[data-v="0.5"]::after {
   content: "";

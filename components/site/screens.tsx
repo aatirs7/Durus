@@ -6,8 +6,10 @@ import { Typewriter } from "./typewriter";
   The app's screens, rebuilt from its source (src/app/(tabs)/home.tsx,
   src/app/surah/[n].tsx, src/app/(tabs)/barakah.tsx). Quran text is
   Tanzil's, translations and word meanings are Quran.com's, the search
-  answer is the app's stored one (lib/site/quran-sample.ts). Nothing on a
-  screen is written for the site.
+  answer is the app's stored one (lib/site/quran-sample.ts). The words on
+  each screen are the app's own. What a learner would have done (the
+  prayer times, the place, 2 of 4 practices, Continue Al-Mulk, the reading
+  goal) is an example day, not data.
 */
 
 /* The app's Hijri line (src/lib/time.ts), for today. */
@@ -139,7 +141,7 @@ export function SearchResultsScreen() {
       <p className="srch-cap">
         <b>✦</b>
         {"  "}
-        {s.line.replace(/[:\s.]+$/, "")}
+        {s.line.replace(/[:\s]+$/, "")}
       </p>
       <div className="res res--surah">
         <div style={{ flex: 1, display: "grid", gap: 2 }}>
@@ -174,19 +176,16 @@ export function SearchResultsScreen() {
   );
 }
 
-/* The surah reader on Al-Faatiha, the second ayah held open word by word. */
+/* The surah reader on Al-Faatiha in its Word by word layer (QuranLayers.tsx WordGrid), with the reader's top bar and QuickBar. */
 export function ReaderScreen() {
   const f = SAMPLE.fatiha;
   return (
-    <Phone
-      calm
-      label="The surah reader on Al-Faatiha: each ayah in Arabic with its translation, and ayah 2 opened word by word with meanings and transliteration"
-    >
+    <Phone calm label="The surah reader on Al-Faatiha in the Word by word layer: every Arabic word with its meaning under it">
       <div className="rd-top">
-        <span className="rd-btn glass" style={{ borderRadius: "50%" }}>
+        <span className="rd-btn glass">
           <svg
-            width="18"
-            height="18"
+            width="20"
+            height="20"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -195,79 +194,87 @@ export function ReaderScreen() {
             strokeLinejoin="round"
             aria-hidden="true"
           >
-            <path d="M15 5l-7 7 7 7" />
+            <path d="M15 6l-6 6 6 6" />
           </svg>
         </span>
-        <span className="rd-title">
-          <b>{f.en}</b>
-          <span>{f.meaning}</span>
-        </span>
-        <span className="rd-btn glass" style={{ borderRadius: "50%", fontSize: 15, fontWeight: 500 }}>
+        <span className="pill glass rd-pill">{`${f.en}, Juz 1`}</span>
+        <span className="rd-btn glass" style={{ fontSize: 16 }}>
           Aa
         </span>
       </div>
-      <div style={{ marginTop: 14 }}>
-        {f.ayahs.slice(0, 5).map((a) =>
-          a.ayah === 2 && a.words ? (
-            <div key={a.ayah} className="rd-ayah rd-sel">
-              <div className="wbw" lang="ar">
-                {a.words.map((w, i) => (
-                  <span key={i} className="wbw__w" data-on={i === 2}>
-                    <span className="quran">{w.ar}</span>
-                    <span className="wbw__m">{w.meaning}</span>
-                    <span className="wbw__t">{w.translit}</span>
-                  </span>
-                ))}
-              </div>
-              <p className="rd-en">
-                <span className="rd-n">{a.ayah}</span>
-                {a.english}
-              </p>
+      <div style={{ marginTop: 18 }}>
+        {f.ayahs.slice(0, 6).map((a) => (
+          <div key={a.ayah} className="rd-ayah">
+            <div className="wbw" lang="ar">
+              {(a.words ?? []).map((w, i) => (
+                <span key={i} className="wbw__w">
+                  <span className="quran">{w.ar}</span>
+                  <span className="wbw__m">{w.meaning}</span>
+                </span>
+              ))}
             </div>
-          ) : (
-            <div key={a.ayah} className="rd-ayah">
-              <p className="quran" lang="ar">
-                {a.arabic}
-              </p>
-              <p className="rd-en">
-                <span className="rd-n">{a.ayah}</span>
-                {a.english}
-              </p>
-            </div>
-          ),
-        )}
+          </div>
+        ))}
       </div>
-      <div className="rd-bar glass">
-        <span className="rd-bar__play">
-          <Play />
+      <div className="qb glass">
+        <span className="qb__b qb__b--on">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="var(--lapis)"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4" />
+          </svg>
         </span>
-        <Wave />
-        <svg
-          width="22"
-          height="22"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.7"
-          strokeLinecap="round"
-          aria-hidden="true"
-        >
-          <path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z" />
-          <circle cx="12" cy="12" r="3" />
-          <path d="M4 4l16 16" />
-        </svg>
-        <svg
-          width="22"
-          height="22"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.7"
-          strokeLinecap="round"
-          aria-hidden="true"
-        >
-          <path d="M4 6h16M4 12h10M4 18h13" />
-        </svg>
+        <span className="qb__b">
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="var(--lapis)"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            <path d="M12 3.5a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0v-5a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0M12 17v3.5" />
+          </svg>
+        </span>
+        <span className="qb__b qb__b--wide">
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="var(--lapis)"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            <path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c6 0 9.5 6 9.5 6a17 17 0 0 1-3 3.6M6.6 7.6A17 17 0 0 0 2.5 12s3.5 6 9.5 6a9.3 9.3 0 0 0 4.4-1.1" />
+          </svg>
+          Reveal
+        </span>
+        <span className="qb__b qb__b--wide qb__b--layer">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 6h10M9 6v12M14 12h6M17 12v6" />
+          </svg>
+          Word by word
+        </span>
       </div>
     </Phone>
   );
@@ -367,13 +374,13 @@ export function BarakahScreen() {
         </div>
       </div>
       <div className="bk-prayers glass">
-        {PRAYERS.map(([n, t, v]) => (
+        {PRAYERS.map(([n, t, v], k) => (
           <div key={n}>
-            <b>{n}</b>
-            <time>{t}</time>
             <span className="bk-dot" data-v={String(v)}>
               {v === 1 ? <Tick /> : null}
             </span>
+            <b data-done={String(v > 0)}>{n}</b>
+            <time data-next={String(k === 3)}>{t}</time>
           </div>
         ))}
       </div>

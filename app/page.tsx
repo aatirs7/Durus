@@ -87,7 +87,8 @@ export default function Home() {
       <main id="main" className="home">
         {/* ---------- Hero: the app's garden ---------- */}
         <section className="hero" aria-labelledby="hero-title">
-          <Meadow stems={70} short={0.46} petals={12} wind />
+          {/* The hero meadow stands in its own band (site.css .hero), so its heights are a share of that band. */}
+          <Meadow stems={70} short={1.7} petals={12} wind />
           <div className="wrap">
             <div className="hero__text" data-enter>
               <span className="label">A Quran app for iPhone</span>
@@ -250,7 +251,8 @@ export default function Home() {
               <span className="label">Privacy</span>
               <h2 id="privacy-title">Durus works without an account.</h2>
               <p className="lead">
-                Every feature works signed out. Make an account only if you want your Arabic lessons kept across phones, and delete it from inside the app at any time.
+                Every feature works signed out. Make an account only if you want your Arabic lessons kept across phones, and delete it from
+                inside the app at any time.
               </p>
             </div>
             <div className="facts">
