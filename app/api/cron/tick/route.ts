@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { db } from "@/db";
 import { cardStates, lessons, profiles, reviews, settings } from "@/db/schema";
 import { sendToProfile } from "@/lib/push";
+import { backfillAskVectors } from "@/lib/quran/ask-store";
 import { decideReminder } from "@/lib/reminders";
 
 export const dynamic = "force-dynamic";
@@ -32,6 +33,13 @@ export async function GET(request: Request) {
   await db
     .delete(profiles)
     .where(sql`${profiles.deletedAt} is not null and ${profiles.deletedAt} < now() - interval '1 hour'`);
+
+  /* Search: meanings for kept questions, so a new wording of an old question is answered at once. Never blocks the rest. */
+  try {
+    await backfillAskVectors(process.env);
+  } catch (e) {
+    console.error("[cron] ask vectors", e);
+  }
 
   /*
     Every account is gated independently. One tick walks them all, which
