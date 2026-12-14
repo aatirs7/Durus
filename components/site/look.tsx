@@ -7,8 +7,7 @@ import { LOOKS, LOOK_KEY, type Look } from "./config";
   The site's three looks, the app's own: Flower, Light and Dark.
 
   The look lives on <html data-look>, set before first paint by the inline
-  script in shell.tsx (stored choice, else Dark when the system is dark,
-  else Flower). Every colour on the site reads CSS variables keyed on that
+  script in shell.tsx (stored choice, else Flower). Every colour on the site reads CSS variables keyed on that
   attribute, so changing the look is one attribute write: no re-render.
 
   Kept apart from next-themes on purpose: that one still serves the old
@@ -63,9 +62,7 @@ export function LookKeeper() {
         "data-look",
         (LOOKS as readonly string[]).includes(v ?? "")
           ? (v as string)
-          : matchMedia("(prefers-color-scheme: dark)").matches
-            ? "dark"
-            : "flower",
+          : "flower",
       );
       listeners.forEach((fn) => fn());
     }

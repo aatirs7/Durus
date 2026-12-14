@@ -26,7 +26,7 @@ const amiriQuran = Amiri_Quran({
   Runs before first paint: the stored look, else Dark when the system is
   dark, else Flower. Also marks that a later change should fade.
 */
-const LOOK_SCRIPT = `(function(){try{var d=document.documentElement,v=localStorage.getItem(${JSON.stringify(LOOK_KEY)});if(v!=="flower"&&v!=="light"&&v!=="dark"){v=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"flower"}d.setAttribute("data-look",v)}catch(e){}})()`;
+const LOOK_SCRIPT = `(function(){try{var d=document.documentElement,v=localStorage.getItem(${JSON.stringify(LOOK_KEY)});if(v!=="flower"&&v!=="light"&&v!=="dark"){v="flower"}d.setAttribute("data-look",v)}catch(e){}})()`;
 
 const NAV = [
   ["Search", "/#search"],

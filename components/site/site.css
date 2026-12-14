@@ -127,28 +127,6 @@ html[data-look="dark"] {
   color-scheme: dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  html:not([data-look]):has(.site) {
-    --paper: #131722;
-    --surface: #1b2130;
-    --surface-sunk: #232a3b;
-    --ink: #e9e7e1;
-    --ink-soft: #a2a9b8;
-    --ink-faint: #6b7385;
-    --rule: #2e3648;
-    --lapis: #7fa0dc;
-    --lapis-wash: #1f2a42;
-    --verdigris: #6fb6a4;
-    --clay: #d4868c;
-    --saffron: #d6ac5e;
-    --sky-top: #1b1f45;
-    --sky-mid: #1a1e33;
-    --sky-low: #131722;
-    --tiles: 0;
-    color-scheme: dark;
-  }
-}
-
 /* Changing look fades the page across rather than snapping. */
 html[data-look] body,
 html[data-look] .site * {
@@ -745,6 +723,34 @@ html:has(.site) body {
   .hero__phone[data-rise] {
     animation: none;
   }
+}
+
+/*
+  Flower keeps the app's backdrop behind the whole page, not just the hero:
+  the sky and the GlassGrid tiles sit fixed under every section, as they sit
+  under every screen in the app. --tiles is 1 only in Flower, so Light and
+  Dark keep their plain paper.
+*/
+.site::before,
+.site::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--tiles);
+  transition: opacity 450ms var(--ease);
+}
+.site::before {
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 55%, var(--sky-low) 100%);
+}
+.site::after {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7'%3E%3Crect width='7' height='7' fill='%23FFFFFF' fill-opacity='0.07'/%3E%3Cpath d='M0 0.4H7M0.4 0V7' stroke='%23FFFFFF' stroke-width='0.7' stroke-opacity='0.38'/%3E%3Cpath d='M0 6.6H7M6.6 0V7' stroke='%231A2240' stroke-width='0.6' stroke-opacity='0.1'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04) 50%, rgba(255, 255, 255, 0.1));
+}
+html[data-look="flower"] .sec--band {
+  background: color-mix(in srgb, var(--surface-sunk) 28%, transparent);
 }
 
 /* ---------- Sections ---------- */
