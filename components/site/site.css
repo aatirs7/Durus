@@ -2139,3 +2139,8 @@ html:not([data-look]):has(.site) .screen__breath {
 .doc-foot {
   padding-block: 40px calc(32px + env(safe-area-inset-bottom));
 }
+
+/* The web app is for computers; phones get the App Store button alone. */
+@media (max-width: 899px), (hover: none) {
+  .btn--desktop { display: none; }
+}

@@ -20,9 +20,14 @@ export function AppStoreButton({ className = "btn--primary" }: { className?: str
   );
 }
 
+/*
+  The web app runs on computers only (Safari and iPhone browsers cannot hold
+  its database), so on phones and touch screens this button is hidden by CSS
+  and the App Store button carries the page.
+*/
 export function WebButton({ className = "btn--glass" }: { className?: string }) {
   return (
-    <a className={`btn ${className}`} href={WEB_APP_URL}>
+    <a className={`btn ${className} btn--desktop`} href={WEB_APP_URL}>
       Use Durus on the web
     </a>
   );

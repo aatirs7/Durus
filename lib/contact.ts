@@ -10,8 +10,6 @@
   support URL, and a support page with no way to reach anyone is the sort of
   thing App Review sends back.
 
-  A personal address for now, deliberately, because a durus.space mailbox does
-  not exist yet and an address that bounces is worse than one that is plain.
-  Changing it is this one line.
+  The domain's mail records forward it to the owner's inbox.
 */
-export const CONTACT_EMAIL = "aatirsiddiqui1@gmail.com";
+export const CONTACT_EMAIL = "hello@durus.space";
