@@ -14,11 +14,22 @@ import { profiles, settings } from "@/db/schema";
   there are two. Every route handler takes profileId from here and nowhere else.
 */
 
-const secretKey = process.env.CLERK_SECRET_KEY;
+/*
+  Clerk instances whose sessions are accepted: production first, then the
+  development instance while builds signed in against it are still installed.
+  A token verifies against exactly one of them, and profiles are keyed by the
+  Clerk user id, so the two never mix. Drop CLERK_SECRET_KEY_DEV once every
+  phone runs a production-key build.
+*/
+type Instance = { secretKey: string; client: ReturnType<typeof createClerkClient> };
+const instances: Instance[] = [process.env.CLERK_SECRET_KEY, process.env.CLERK_SECRET_KEY_DEV]
+  .filter((k): k is string => Boolean(k))
+  .map((secretKey) => ({ secretKey, client: createClerkClient({ secretKey }) }));
 
-export const clerk = secretKey ? createClerkClient({ secretKey }) : null;
+export const clerk = instances[0]?.client ?? null;
+export const clerkConfigured = instances.length > 0;
 
-export type AuthOk = { ok: true; clerkUserId: string; profileId: number };
+export type AuthOk = { ok: true; clerkUserId: string; profileId: number; clerkClient: Instance["client"] };
 export type AuthFail = { ok: false; response: NextResponse };
 export type AuthResult = AuthOk | AuthFail;
 
@@ -26,16 +37,22 @@ function fail(status: number, error: string): AuthFail {
   return { ok: false, response: NextResponse.json({ error }, { status }) };
 }
 
-async function clerkUserIdFrom(request: Request): Promise<string | null> {
-  if (!secretKey) return null;
+/* The Clerk user behind a bearer token, and the instance that issued it. */
+export async function verifyBearer(
+  request: Request,
+): Promise<{ clerkUserId: string; clerkClient: Instance["client"] } | null> {
   const header = request.headers.get("authorization");
   if (!header?.startsWith("Bearer ")) return null;
-  try {
-    const claims = await verifyToken(header.slice(7), { secretKey });
-    return claims.sub ?? null;
-  } catch {
-    return null;
+  const token = header.slice(7);
+  for (const { secretKey, client } of instances) {
+    try {
+      const claims = await verifyToken(token, { secretKey });
+      if (claims.sub) return { clerkUserId: claims.sub, clerkClient: client };
+    } catch {
+      /* Not this instance's token; try the next. */
+    }
   }
+  return null;
 }
 
 /*
@@ -44,10 +61,11 @@ async function clerkUserIdFrom(request: Request): Promise<string | null> {
   silently produces an empty profile rather than an error.
 */
 export async function authenticate(request: Request): Promise<AuthResult> {
-  if (!secretKey) return fail(503, "clerk_not_configured");
+  if (!clerkConfigured) return fail(503, "clerk_not_configured");
 
-  const clerkUserId = await clerkUserIdFrom(request);
-  if (!clerkUserId) return fail(401, "unauthenticated");
+  const who = await verifyBearer(request);
+  if (!who) return fail(401, "unauthenticated");
+  const { clerkUserId, clerkClient } = who;
 
   const [row] = await poolDb
     .select({ id: profiles.id })
@@ -61,7 +79,7 @@ export async function authenticate(request: Request): Promise<AuthResult> {
   */
   if (!row) return fail(410, "profile_deleted");
 
-  return { ok: true, clerkUserId, profileId: row.id };
+  return { ok: true, clerkUserId, profileId: row.id, clerkClient };
 }
 
 /*

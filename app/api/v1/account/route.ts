@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 
 import { poolDb } from "@/db/pool";
 import { profiles } from "@/db/schema";
-import { authenticate, clerk } from "@/lib/api-auth";
+import { authenticate } from "@/lib/api-auth";
 
 /* Clerk's backend SDK is Node only. */
 export const runtime = "nodejs";
@@ -51,12 +51,10 @@ export async function DELETE(request: Request) {
     them the account is gone, and they would have no way to tell that the
     deletion had half failed. Better to say so and let them try again.
   */
-  if (clerk) {
-    try {
-      await clerk.users.deleteUser(auth.clerkUserId);
-    } catch {
-      return NextResponse.json({ error: "identity_not_deleted" }, { status: 502 });
-    }
+  try {
+    await auth.clerkClient.users.deleteUser(auth.clerkUserId);
+  } catch {
+    return NextResponse.json({ error: "identity_not_deleted" }, { status: 502 });
   }
 
   return NextResponse.json({ deleted: true });

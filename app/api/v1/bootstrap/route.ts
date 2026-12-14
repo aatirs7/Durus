@@ -3,8 +3,7 @@ import { NextResponse } from "next/server";
 
 import { poolDb } from "@/db/pool";
 import { profiles } from "@/db/schema";
-import { clerk, provisionProfile } from "@/lib/api-auth";
-import { verifyToken } from "@clerk/backend";
+import { clerkConfigured, provisionProfile, verifyBearer } from "@/lib/api-auth";
 
 /* The webhook and the sync route both need the raw request, and Clerk's
    verification is Node only. */
@@ -18,30 +17,21 @@ export const runtime = "nodejs";
   token there is an error rather than a silently empty new profile.
 */
 export async function POST(request: Request) {
-  const secretKey = process.env.CLERK_SECRET_KEY;
-  if (!secretKey || !clerk) {
+  if (!clerkConfigured) {
     return NextResponse.json({ error: "clerk_not_configured" }, { status: 503 });
   }
 
-  const header = request.headers.get("authorization");
-  if (!header?.startsWith("Bearer ")) {
+  const who = await verifyBearer(request);
+  if (!who) {
     return NextResponse.json({ error: "unauthenticated" }, { status: 401 });
   }
-
-  let clerkUserId: string;
-  try {
-    const claims = await verifyToken(header.slice(7), { secretKey });
-    if (!claims.sub) throw new Error("no subject");
-    clerkUserId = claims.sub;
-  } catch {
-    return NextResponse.json({ error: "unauthenticated" }, { status: 401 });
-  }
+  const { clerkUserId, clerkClient } = who;
 
   /* The display name is a label, nothing more - it is not unique and nothing
      resolves by it. The unique index on lower(name) was dropped with the PIN. */
   let displayName = "You";
   try {
-    const user = await clerk.users.getUser(clerkUserId);
+    const user = await clerkClient.users.getUser(clerkUserId);
     displayName =
       user.firstName ??
       user.username ??
