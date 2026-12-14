@@ -30,8 +30,8 @@ export const runtime = "nodejs";
   tables by profile_id, and a hard delete would either cascade through review
   history mid-request or fail on a constraint. lib/api-auth.ts already filters
   every lookup on `deletedAt is null`, so a tombstoned profile is unreachable
-  the moment this commits - which is what makes the soft delete sufficient
-  rather than a half measure. The rows themselves are cleared out separately.
+  the moment this commits. The hourly cron (app/api/cron/tick) then deletes
+  the profile for good an hour later, and every table cascades from it.
 */
 export async function DELETE(request: Request) {
   const auth = await authenticate(request);

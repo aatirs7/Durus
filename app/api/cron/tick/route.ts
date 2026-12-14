@@ -24,6 +24,16 @@ export async function GET(request: Request) {
   const now = new Date();
 
   /*
+    Deleted accounts are removed for good an hour after deletion (App Store
+    5.1.1(v), and what the privacy policy promises). The account route only
+    tombstones, so a request in flight cannot write to a half-deleted account;
+    every table cascades from profile, so this one delete takes all its rows.
+  */
+  await db
+    .delete(profiles)
+    .where(sql`${profiles.deletedAt} is not null and ${profiles.deletedAt} < now() - interval '1 hour'`);
+
+  /*
     Every account is gated independently. One tick walks them all, which
     keeps this the only cron in the project no matter how many people
     use the install.
@@ -31,7 +41,7 @@ export async function GET(request: Request) {
   const rows = await db
     .select({ profileId: settings.profileId, config: settings })
     .from(settings)
-    .innerJoin(profiles, eq(profiles.id, settings.profileId));
+    .innerJoin(profiles, and(eq(profiles.id, settings.profileId), isNull(profiles.deletedAt)));
 
   const results: unknown[] = [];
 
