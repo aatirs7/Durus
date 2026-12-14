@@ -25,7 +25,8 @@ const store: AskStore = {
   },
   async put(q, answer) {
     await table();
-    await db.insert(askAnswers).values({ q, answer }).onConflictDoNothing();
+    /* A checked or flagged answer replaces the one kept before it. */
+    await db.insert(askAnswers).values({ q, answer }).onConflictDoUpdate({ target: askAnswers.q, set: { answer } });
   },
 };
 
