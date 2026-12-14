@@ -26,6 +26,7 @@ export function AppStoreButton({ className = "btn--primary" }: { className?: str
   and the App Store button carries the page.
 */
 export function WebButton({ className = "btn--glass" }: { className?: string }) {
+  if (!WEB_APP_URL) return null;
   return (
     <a className={`btn ${className} btn--desktop`} href={WEB_APP_URL}>
       Use Durus on the web

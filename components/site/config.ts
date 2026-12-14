@@ -9,8 +9,9 @@
 */
 export const APP_STORE_URL: string | null = null;
 
-/* Durus in the browser, built separately from this site. */
-export const WEB_APP_URL = "https://app.durus.space";
+/* Durus in the browser, built separately from this site. Null hides the
+   button until app.durus.space is live. */
+export const WEB_APP_URL: string | null = null;
 
 /* The three looks, in the order the app's own picker shows them. */
 export const LOOKS = ["flower", "light", "dark"] as const;
