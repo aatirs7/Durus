@@ -661,10 +661,12 @@ html:has(.site) body {
 }
 @media (max-width: 1023px) {
   .hero .wrap {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
+  /* On a phone the hero phone sits under the words, standing in the flowers. */
   .hero__phone {
-    display: none;
+    justify-self: center;
+    margin-top: 8px;
   }
 }
 @media (max-width: 640px) {
@@ -675,7 +677,10 @@ html:has(.site) body {
     --fs: 1;
   }
   .hero .wrap {
-    padding-top: 112px;
+    padding-top: 104px;
+  }
+  .hero {
+    min-height: 0;
   }
   .hero__text {
     gap: 18px;
@@ -800,7 +805,8 @@ html[data-look="flower"] .sec--band {
 @media (max-width: 900px) {
   .split,
   .split--flip {
-    grid-template-columns: 1fr;
+    /* minmax(0, 1fr): a wide child (the ayah map) must not widen the column past the screen. */
+    grid-template-columns: minmax(0, 1fr);
   }
   .split--flip > .split__text {
     order: 0;
@@ -2149,4 +2155,14 @@ html:not([data-look]):has(.site) .screen__breath {
 /* The web app is for computers; phones get the App Store button alone. */
 @media (max-width: 899px), (hover: none) {
   .btn--desktop { display: none; }
+}
+
+/* Phones: tighter spacing between sections, so the page reads as one story. */
+@media (max-width: 640px) {
+  .sec {
+    padding-block: 64px;
+  }
+  .split {
+    gap: 36px;
+  }
 }

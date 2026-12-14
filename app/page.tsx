@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { AppStoreButton, WebButton } from "@/components/site/buttons";
+import { WEB_APP_URL } from "@/components/site/config";
 import { AyahField } from "@/components/site/field";
 import { LearnQuiz } from "@/components/site/learn";
 import { LookCards } from "@/components/site/looks";
@@ -319,7 +320,10 @@ export default function Home() {
             دروس
           </span>
           <h2 id="close-title">Durus is free on iPhone.</h2>
-          <p className="lead">Open it and start reading, no sign up first. Durus also runs in your browser.</p>
+          <p className="lead">
+            Open it and start reading, no sign up first.
+            {WEB_APP_URL ? " Durus also runs in your browser on a computer." : null}
+          </p>
           <div className="actions">
             <AppStoreButton />
             <WebButton />
