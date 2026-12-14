@@ -41,15 +41,10 @@ export default clerkMiddleware(async (auth, request) => {
   const { userId } = await auth();
 
   /*
-    The landing page is only ever for someone who is not signed in. Anyone with
-    a session goes straight to Today, which is also what the installed app
-    wants, since a shortcut saved before the split still points at the root.
+    The root is the public home page for everyone, signed in or not (the
+    remade site, December 2026). It used to send a session to /today, the
+    old web app, which the home page no longer points at.
   */
-  if (request.nextUrl.pathname === "/" && userId) {
-    const home = request.nextUrl.clone();
-    home.pathname = "/today";
-    return NextResponse.redirect(home);
-  }
 
   /*
     An explicit redirect rather than auth.protect().
