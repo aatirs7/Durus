@@ -1,511 +1,338 @@
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import { Arabic } from "@/components/arabic";
-import { StandaloneRedirect } from "@/components/standalone-redirect";
-import { ButtonLink, Eyebrow } from "@/components/ui";
-import { AppPhones } from "@/components/app-preview";
-import { LearnerSwitch } from "@/components/learner-switch";
-import { AppStoreBadge } from "@/components/app-store-badge";
-import { TOTAL_LESSONS } from "@/lib/constants";
+import type { ReactNode } from "react";
+import { AppStoreButton, WebButton } from "@/components/site/buttons";
+import { AyahField } from "@/components/site/field";
+import { LearnQuiz } from "@/components/site/learn";
+import { LookCards } from "@/components/site/looks";
+import { Meadow } from "@/components/site/meadow";
+import { Phone } from "@/components/site/phone";
+import { BarakahScreen, ReaderScreen, SearchIdleScreen, SearchResultsScreen } from "@/components/site/screens";
+import { Brand, Credits, FootLinks, SiteShell } from "@/components/site/shell";
+import { WidgetsSection } from "@/components/site/widgets";
+import { Wind } from "@/components/site/wind";
 
 /*
-  The front door, and the only public page in the app. Everything else
-  sits behind the PIN gate, and anyone who already has a session is sent
-  to Today by the proxy, so this is only ever seen by a stranger.
+  durus.space: the public home of Durus, the iOS app for reading,
+  memorizing and understanding the Quran.
 
-  It is written for a desktop browser, since that is where a link gets
-  opened. The palette is the icon: lapis on paper, and paper on lapis
-  for the one band in the middle. Same two colours, turned over.
-
-  Nothing on it moves. The rest of the app is a timed recognition task,
-  and a landing page that animates is promising a different product.
+  What it says comes from the app's App Store text (DurusIOS
+  docs/app-store-metadata.md) and its source; the screens are rebuilt from
+  that source (components/site/screens.tsx); the garden and the three
+  looks are the app's own (components/site/meadow.tsx, look.tsx).
 */
 
-export const metadata = {
-  title: "Durus, Arabic revision for the Madinah Arabic course",
-  description:
-    "Spaced repetition, recognition speed, and case endings for the vocabulary of the Madinah Arabic course.",
+const DESCRIPTION =
+  "Durus is a free iPhone app for the Quran. Search it in your own words, read it word by word, learn its Arabic and keep your daily prayers. No account needed.";
+
+export const metadata: Metadata = {
+  title: "Durus, an app to read, memorize and understand the Quran",
+  description: DESCRIPTION,
+  openGraph: {
+    title: "Durus, an app to read, memorize and understand the Quran",
+    description: DESCRIPTION,
+    url: "https://durus.space",
+    siteName: "Durus",
+    type: "website",
+  },
 };
 
-/*
-  Book 1 vocabulary, scattered behind the hero at low opacity. Real
-  words rather than filler, because the one thing this page has to say
-  is what is inside it. The positions are written down rather than
-  generated, so the page looks the same every time it is served.
+/* The old web app pins zoom for its drills; the public pages let people zoom. */
+export const viewport: Viewport = { maximumScale: 5, userScalable: true };
 
-  Two sets, because a phone is not a small desktop. The same eight
-  words at the same eight percentages would land on top of the heading
-  in a 390px column, so the narrow layout gets fewer of them, smaller,
-  and pushed into the top and bottom margins where there is nothing to
-  collide with.
-*/
-const FIELD = [
-  { word: "بَيْتٌ", top: "14%", left: "9%", size: 52, fade: 0.1 },
-  { word: "مَسْجِدٌ", top: "27%", left: "84%", size: 62, fade: 0.11 },
-  { word: "كِتَابٌ", top: "62%", left: "6%", size: 44, fade: 0.09 },
-  { word: "مِفْتَاحٌ", top: "74%", left: "80%", size: 54, fade: 0.1 },
-  { word: "قَلَمٌ", top: "86%", left: "18%", size: 40, fade: 0.08 },
-  { word: "نَجْمٌ", top: "9%", left: "64%", size: 38, fade: 0.08 },
-  { word: "طَالِبٌ", top: "47%", left: "92%", size: 42, fade: 0.08 },
-  { word: "سَرِيرٌ", top: "44%", left: "3%", size: 38, fade: 0.07 },
-];
-
-const FIELD_NARROW = [
-  { word: "بَيْتٌ", top: "6%", left: "16%", size: 34, fade: 0.09 },
-  { word: "مَسْجِدٌ", top: "10%", left: "78%", size: 38, fade: 0.09 },
-  { word: "مِفْتَاحٌ", top: "90%", left: "74%", size: 34, fade: 0.08 },
-  { word: "قَلَمٌ", top: "94%", left: "22%", size: 30, fade: 0.07 },
-];
-
-const DRILLS = [
-  {
-    title: "Review",
-    body: "Every word you have been taught, scheduled so it comes back the day before you would have forgotten it. One keystroke a card.",
-  },
-  {
-    title: "Speed",
-    body: "A word for a second and a half, then it blurs. Recognition is not the same skill as reading, and this is the one that measures it.",
-  },
-  {
-    title: "Cases",
-    body: "Raf', nasb, jarr, marked on the letter rather than after the punctuation. The endings are the grammar, so they get a drill of their own.",
-  },
-];
-
-const FIGURES = [
-  { value: TOTAL_LESSONS, label: "lessons in Book 1" },
-  { value: 2, label: "directions per card" },
-  { value: 4, label: "steps per word" },
-];
-
-/*
-  The ladder, which is what the card actually sits on.
-
-  This row used to show four grade buttons with the interval each would
-  produce. Nothing in the app has asked anyone to rate themselves for a
-  long time - the answer decides whether it was right and the time taken
-  decides how well it was known - so a row of grades on the landing page
-  was advertising a screen that does not exist.
-
-  Four rungs, the first two done, which is the shape a word is usually
-  caught in.
-*/
-const STEPS = [
-  { label: "pick", done: true },
-  { label: "type", done: true },
-  { label: "choose", done: false },
-  { label: "build", done: false },
-];
-
-export default function LandingPage() {
+function Point({ children }: { children: ReactNode }) {
   return (
-    <main className="flex w-full flex-1 flex-col">
-      <StandaloneRedirect />
+    <li>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+        {[0, 72, 144, 216, 288].map((a) => (
+          <ellipse key={a} cx={12} cy={8.4} rx={2.3} ry={3.4} transform={`rotate(${a} 12 12)`} />
+        ))}
+        <circle cx={12} cy={12} r={1.4} fill="currentColor" stroke="none" />
+      </svg>
+      <span>{children}</span>
+    </li>
+  );
+}
 
-      {/*
-        The extra right padding keeps the actions clear of the theme
-        switch, which is fixed to the viewport corner rather than to
-        this row, and would otherwise sit on top of them at exactly
-        1024px.
-      */}
-      <header className="mx-auto flex w-full max-w-[1040px] items-center justify-between px-6 py-5 lg:pr-20">
-        {/*
-          The wordmark is unvowelled here and in the rail. At display
-          size the harakat sit high enough above the letters to read as
-          floating, and a mark is not something you stop to parse.
-        */}
-        <Arabic
-          showHarakat={false}
-          className="text-lapis text-[24px] leading-none"
-        >
-          دُرُوس
-        </Arabic>
-        {/*
-          Desktop only. On a phone these two would sit under the theme
-          switch, and the hero repeats them a screen height below
-          anyway.
-        */}
-        <div className="hidden items-center gap-5 lg:flex">
-          <Link
-            href="/sign-in"
-            className="text-ink-soft hover:text-ink text-[15px] transition-colors"
-          >
-            Sign in
-          </Link>
-          <ButtonLink
-            href="/sign-up"
-            variant="quiet"
-            className="px-4 py-2 text-[15px]"
-          >
-            Create account
-          </ButtonLink>
-        </div>
-      </header>
+function Section({ id, band, children }: { id: string; band?: boolean; children: ReactNode }) {
+  return (
+    <section id={id} className={`sec${band ? " sec--band" : ""}`} aria-labelledby={`${id}-title`}>
+      {children}
+    </section>
+  );
+}
 
-      {/* The hero, over the ring and the word field. */}
-      <section className="relative w-full overflow-hidden">
-        <Ring />
-        <WordField words={FIELD_NARROW} className="lg:hidden" />
-        <WordField words={FIELD} className="hidden lg:block" />
+function FactIcon({ d }: { d: ReactNode }) {
+  return (
+    <svg
+      width="26"
+      height="26"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {d}
+    </svg>
+  );
+}
 
-        {/*
-          Two halves, and they are two different offers.
-
-          Left is the site as it always was: the mark, what it is, and the way
-          in through the browser. Right is the iPhone app. Splitting them means
-          neither has to be the subordinate paragraph of the other, and both
-          land above the fold instead of the phones sitting under a column of
-          centred text.
-
-          It stacks on a narrow screen with the app SECOND, because someone
-          reading this on the phone can act on the browser links immediately
-          and the badge is not tappable yet.
-        */}
-        <div className="relative mx-auto grid w-full max-w-[1120px] items-center gap-10 px-6 py-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16 lg:py-10">
-          <div className="flex flex-col items-center gap-5 text-center lg:items-start lg:text-left">
-            <Arabic
-              as="p"
-              showHarakat={false}
-              className="text-lapis text-[48px] leading-[1.4] lg:text-[64px]"
-            >
-              دُرُوس
-            </Arabic>
-
-            {/*
-              The headline is a switch, because two people arrive here wanting
-              different things and one sentence cannot be true for both. See
-              components/learner-switch.tsx.
-            */}
-            <LearnerSwitch />
-
-            <div className="flex w-full max-w-[360px] flex-col items-center gap-3 sm:max-w-none lg:items-start">
-              <div className="flex w-full gap-3 sm:w-auto">
-                <ButtonLink
-                  href="/sign-up"
-                  className="flex-1 px-4 sm:min-w-[180px] sm:flex-none"
-                >
-                  Create account
-                </ButtonLink>
-                <ButtonLink
-                  href="/sign-in"
-                  variant="quiet"
-                  className="flex-1 px-4 sm:min-w-[140px] sm:flex-none"
-                >
-                  Sign in
-                </ButtonLink>
+export default function Home() {
+  return (
+    <SiteShell>
+      <Wind />
+      <main id="main" className="home">
+        {/* ---------- Hero: the app's garden ---------- */}
+        <section className="hero" aria-labelledby="hero-title">
+          <Meadow stems={70} short={0.46} petals={12} wind />
+          <div className="wrap">
+            <div className="hero__text" data-enter>
+              <span className="label">A Quran app for iPhone</span>
+              <h1 id="hero-title">Read, memorize and understand the Quran.</h1>
+              <p className="lead">{DESCRIPTION}</p>
+              <div className="actions">
+                <AppStoreButton />
+                <WebButton />
               </div>
-              <p className="text-ink-faint text-[13px]">
-                Use it in your browser, or on your phone. Same account either
-                way.
+            </div>
+            <div className="hero__phone" data-rise>
+              <SearchIdleScreen />
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- Search ---------- */}
+        <Section id="search">
+          <div className="wrap split">
+            <div className="split__text">
+              <span className="label">Search</span>
+              <h2 id="search-title">Search the Quran in your own words.</h2>
+              <p className="lead">
+                Say what is on your mind, a feeling, a topic or a story, and Durus points you to the places in the Quran that speak to it,
+                each with a one line reason. Type it or say it.
+              </p>
+              <ul className="points">
+                <Point>Go straight to any surah or ayah, like 2:255 or kahf 10.</Point>
+                <Point>
+                  The places are suggested with AI.{" "}
+                  <strong>The Quran text and translation always come from a verified source, never from the AI.</strong>
+                </Point>
+                <Point>Durus does not give religious rulings. For a ruling, ask a scholar.</Point>
+              </ul>
+            </div>
+            <SearchResultsScreen />
+          </div>
+        </Section>
+
+        {/* ---------- Read and listen ---------- */}
+        <Section id="read" band>
+          <div className="wrap split split--flip">
+            <div className="split__text">
+              <span className="label">Read and listen</span>
+              <h2 id="read-title">The whole Quran, word by word.</h2>
+              <p className="lead">
+                The Uthmani script with translation, word by word meanings and transliteration, one tap apart. Press and hold any ayah to
+                see every word and hear it recited.
+              </p>
+              <ul className="points">
+                <Point>Recite along and Durus follows you. Your voice is heard on your phone and never uploaded.</Point>
+                <Point>Hide the page with Reveal and test your memory.</Point>
+                <Point>Pick your Arabic typeface and size, and pick up where you left off.</Point>
+              </ul>
+            </div>
+            <ReaderScreen />
+          </div>
+        </Section>
+
+        {/* ---------- Progress ---------- */}
+        <Section id="progress">
+          <div className="wrap split">
+            <div className="split__text">
+              <span className="label">Progress</span>
+              <h2 id="progress-title">Every ayah as one dot.</h2>
+              <p className="lead">
+                The Quran&apos;s 6,236 ayahs on a single map, grouped by juz. Mark what you have memorized and watch the map fill in, surah
+                by surah. A quiet record of what you carry with you.
+              </p>
+              <div className="legend" aria-hidden="true">
+                <span>
+                  <i style={{ background: "var(--saffron)" }} />
+                  Memorized
+                </span>
+                <span>
+                  <i style={{ background: "var(--verdigris)" }} />
+                  Understood
+                </span>
+                <span>
+                  <i style={{ background: "var(--rule)" }} />
+                  Not yet
+                </span>
+              </div>
+            </div>
+            <div className="field glass">
+              <AyahField />
+            </div>
+          </div>
+        </Section>
+
+        {/* ---------- Learn ---------- */}
+        <Section id="learn" band>
+          <div className="wrap split split--flip">
+            <div className="split__text">
+              <span className="label">Learn the words</span>
+              <h2 id="learn-title">The Arabic of the Quran, a word at a time.</h2>
+              <p className="lead">
+                Start with Al-Faatiha and the words you hear most. Each word comes back just before you would forget it, and the question
+                gets harder as the word gets easier: choose the meaning, then type it, then give the Arabic yourself.
+              </p>
+              <ul className="points">
+                <Point>Try one here. Tap Show the meanings, then choose.</Point>
+                <Point>When you want grammar and full sentences, the Arabic Course goes deeper.</Point>
+              </ul>
+            </div>
+            <Phone interactive calm label="A Learn question from Durus">
+              <LearnQuiz />
+            </Phone>
+          </div>
+        </Section>
+
+        {/* ---------- Barakah ---------- */}
+        <Section id="barakah">
+          <div className="wrap split">
+            <div className="split__text">
+              <span className="label">Barakah and prayer times</span>
+              <h2 id="barakah-title">Small daily practices, kept up.</h2>
+              <p className="lead">
+                The five prayers, the morning and evening adhkar and your daily portion of Quran, with a guide for each dhikr. Durus shows
+                how consistent you have been. No streaks to protect, no badges.
+              </p>
+              <ul className="points">
+                <Point>Prayer times for where you are, worked out on your phone with the method that fits your country.</Point>
+                <Point>Your location stays on your phone. Durus never receives it.</Point>
+                <Point>Only the reminders you turn on.</Point>
+              </ul>
+            </div>
+            <BarakahScreen />
+          </div>
+        </Section>
+
+        {/* ---------- Widgets ---------- */}
+        <WidgetsSection>
+          <span className="label">Widgets</span>
+          <h2 id="widgets-title">The next prayer on your Lock Screen.</h2>
+          <p className="lead">
+            Home Screen and Lock Screen widgets show the next prayer and a live countdown, on the sky of the hour. Turn on the Live Activity
+            to keep it in the Dynamic Island.
+          </p>
+        </WidgetsSection>
+
+        {/* ---------- Looks ---------- */}
+        <section id="looks" className="sec" aria-labelledby="looks-title">
+          <div className="wrap">
+            <div className="split__text" style={{ marginInline: "auto", textAlign: "center", alignItems: "center", maxWidth: 680 }}>
+              <span className="label">Themes</span>
+              <h2 id="looks-title">Three looks: Flower, Light and Dark.</h2>
+              <p className="lead" style={{ textAlign: "center" }}>
+                Flower is a soft garden that drifts behind your pages. Pick one here and this page changes with it, as the app does.
               </p>
             </div>
-
-            <Ticks />
+            <LookCards />
           </div>
+        </section>
 
-          <div className="flex flex-col items-center gap-6">
-            <AppPhones />
-            <AppStoreBadge />
-          </div>
-        </div>
-      </section>
-
-      {/*
-        A card, as the review screen actually draws one. Showing the
-        thing beats describing it, and this is the whole product in a
-        single tile.
-      */}
-      <section className="mx-auto flex w-full max-w-[1040px] flex-col items-center gap-10 px-6 pb-20 sm:gap-12 sm:pb-24 lg:flex-row lg:justify-center lg:gap-16">
-        <Specimen />
-
-        <div className="flex max-w-[380px] flex-col gap-4 lg:text-left">
-          <Eyebrow>One card at a time</Eyebrow>
-          <p className="text-ink text-[20px] leading-relaxed">
-            The word, then the meaning, then how long until you see it again. No
-            decks to build and nothing to configure before you start.
-          </p>
-          <p className="text-ink-soft text-[16px] leading-relaxed">
-            Answer it and the next one is already there. Whether you were right
-            comes from the answer, and how well you knew it from how long you
-            took.
-          </p>
-        </div>
-      </section>
-
-      {/*
-        The band. Paper on lapis, the icon turned over. It is the only
-        inverted surface in the app, so it carries the three drills and
-        nothing else.
-      */}
-      <section
-        className="w-full py-20 lg:py-24"
-        style={{ backgroundColor: "var(--lapis)" }}
-      >
-        <div className="mx-auto flex w-full max-w-[880px] flex-col gap-12 px-6">
-          <p
-            className="eyebrow"
-            style={{ color: "var(--paper)", opacity: 0.7 }}
-          >
-            Three drills
-          </p>
-
-          <div className="grid gap-12 lg:grid-cols-3 lg:gap-10">
-            {DRILLS.map((drill) => (
-              <div key={drill.title} className="flex flex-col gap-3">
-                <h2
-                  className="text-[22px] font-medium"
-                  style={{ color: "var(--paper)" }}
-                >
-                  {drill.title}
-                </h2>
-                <p
-                  className="text-[16px] leading-relaxed"
-                  style={{ color: "var(--paper)", opacity: 0.82 }}
-                >
-                  {drill.body}
+        {/* ---------- Privacy ---------- */}
+        <Section id="privacy" band>
+          <div className="wrap">
+            <div className="split__text">
+              <span className="label">Privacy</span>
+              <h2 id="privacy-title">Durus works without an account.</h2>
+              <p className="lead">
+                Every feature works signed out. Make an account only if you want your Arabic lessons kept across phones, and delete it from inside the app at any time.
+              </p>
+            </div>
+            <div className="facts">
+              <div className="fact">
+                <FactIcon
+                  d={
+                    <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" />
+                  }
+                />
+                <h3>Your location stays on your phone</h3>
+                <p>Prayer times are worked out on the phone. Durus never receives where you are.</p>
+              </div>
+              <div className="fact">
+                <FactIcon
+                  d={
+                    <>
+                      <path d="M12 3.5a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0v-5a3 3 0 0 1 3-3z" />
+                      <path d="M6 11a6 6 0 0 0 12 0M12 17v3.5" />
+                    </>
+                  }
+                />
+                <h3>Recitation is never uploaded</h3>
+                <p>When you recite along, your voice is heard on the phone and goes nowhere else.</p>
+              </div>
+              <div className="fact">
+                <FactIcon
+                  d={
+                    <>
+                      <circle cx="11" cy="11" r="6.5" />
+                      <path d="M16 16l4.5 4.5" />
+                    </>
+                  }
+                />
+                <h3>Searches carry no name</h3>
+                <p>What you type in Search goes to an AI service to find places, without your account or any device identifier.</p>
+              </div>
+              <div className="fact">
+                <FactIcon
+                  d={
+                    <>
+                      <path d="M4 12h16" />
+                      <circle cx="12" cy="12" r="8.5" />
+                    </>
+                  }
+                />
+                <h3>Nothing follows you</h3>
+                <p>
+                  Durus does not track you across apps and collects no analytics or usage data.{" "}
+                  <Link className="link" href="/privacy">
+                    Read the privacy policy
+                  </Link>
                 </p>
               </div>
-            ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </Section>
+      </main>
 
-      {/* Three figures, tabular, no chart. */}
-      <section className="mx-auto flex w-full max-w-[880px] justify-center gap-8 px-6 py-16 sm:gap-14 lg:gap-24">
-        {FIGURES.map((figure) => (
-          <div
-            key={figure.label}
-            className="flex max-w-[96px] flex-col items-center gap-2 sm:max-w-none"
-          >
-            <span className="tabular text-ink text-[40px] leading-none">
-              {figure.value}
-            </span>
-            <span className="text-ink-soft text-[13px] leading-snug">
-              {figure.label}
-            </span>
+      {/* ---------- Close and footer ---------- */}
+      <div className="close home">
+        <Meadow stems={70} short={0.4} petals={6} tiles={false} />
+        <section className="wrap close__main" aria-labelledby="close-title">
+          <span className="mark" lang="ar" aria-hidden="true">
+            دروس
+          </span>
+          <h2 id="close-title">Durus is free on iPhone.</h2>
+          <p className="lead">Open it and start reading, no sign up first. Durus also runs in your browser.</p>
+          <div className="actions">
+            <AppStoreButton />
+            <WebButton />
           </div>
-        ))}
-      </section>
-
-      {/* The quiet half of the page. */}
-      <section className="mx-auto flex w-full max-w-[880px] flex-col items-center gap-10 px-6 pb-24">
-        <Eyebrow>How it works</Eyebrow>
-
-        <ul className="grid w-full gap-8 text-left lg:grid-cols-2 lg:gap-x-14">
-          <Point title="Locked to your lesson">
-            The book is taught in order, so the app is too. A lesson unlocks
-            when you say you have sat it, and its words are capped for three
-            days so a new lesson cannot bury the old ones.
-          </Point>
-          <Point title="Harakat, until you do not need them">
-            Every word is stored fully vowelled. One key strips them mid
-            session, which is the whole point of learning to read the script.
-          </Point>
-          <Point title="Offline, and on your phone">
-            Install it to the home screen. Answers given without a signal go to
-            an outbox and settle the next time you have one.
-          </Point>
-          <Point title="A keyboard, if you have one">
-            Space reveals, u undoes, escape ends. A session at a desk is a
-            session you never touch the mouse for.
-          </Point>
-        </ul>
-      </section>
-
-      <footer className="border-rule mx-auto flex w-full max-w-[880px] flex-col items-center gap-4 border-t px-6 py-12">
-        <Arabic
-          showHarakat={false}
-          className="text-lapis text-[22px] leading-none"
-        >
-          دُرُوس
-        </Arabic>
-        {/*
-          Desktop only. On a phone these two would sit under the theme
-          switch, and the hero repeats them a screen height below
-          anyway.
-        */}
-        <div className="hidden items-center gap-5 lg:flex">
-          <Link
-            href="/sign-up"
-            className="text-lapis text-[16px] underline-offset-4 hover:underline"
-          >
-            Create account
-          </Link>
-          <Link
-            href="/sign-in"
-            className="text-ink-soft text-[16px] underline-offset-4 hover:underline"
-          >
-            Sign in
-          </Link>
-        </div>
-        <p className="text-ink-faint text-[13px]">
-          Everyone gets their own progress through the book.
-        </p>
-        {/*
-          Reachable from the site's front door, which is what the App Store
-          requires of the policy URL it is given - and what anyone deciding
-          whether to sign up is entitled to read first.
-        */}
-        <div className="flex items-center gap-4">
-          <Link
-            href="/support"
-            className="text-ink-faint text-[13px] underline-offset-4 hover:underline"
-          >
-            Support
-          </Link>
-          <Link
-            href="/privacy"
-            className="text-ink-faint text-[13px] underline-offset-4 hover:underline"
-          >
-            Privacy
-          </Link>
-        </div>
-      </footer>
-    </main>
-  );
-}
-
-/*
-  The vocabulary field. The sizes are numbers rather than classes, so
-  the two layouts are two elements and only one of them is ever shown.
-*/
-function WordField({
-  words,
-  className,
-}: {
-  words: typeof FIELD;
-  className: string;
-}) {
-  return (
-    <div
-      className={`pointer-events-none absolute inset-0 ${className}`}
-      aria-hidden
-    >
-      {words.map((entry) => (
-        <Arabic
-          key={entry.word}
-          as="span"
-          className="text-lapis absolute -translate-x-1/2 -translate-y-1/2 leading-none"
-          style={{
-            top: entry.top,
-            left: entry.left,
-            fontSize: entry.size,
-            opacity: entry.fade,
-          }}
-        >
-          {entry.word}
-        </Arabic>
-      ))}
-    </div>
-  );
-}
-
-/*
-  The speed ring at hero scale, drawn once and left to sit there. It is
-  the app's one piece of visual expression, so the landing page borrows
-  it rather than inventing a second one.
-
-  It is a viewBox and a width class rather than a fixed size, so the
-  phone gets the same ring at 300px instead of getting nothing.
-*/
-function Ring() {
-  const r = 256;
-  const circumference = 2 * Math.PI * r;
-
-  return (
-    <div
-      className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
-      aria-hidden
-    >
-      <svg
-        viewBox="0 0 520 520"
-        className="h-auto w-[300px] sm:w-[380px] lg:w-[520px]"
-      >
-        <circle
-          cx="260"
-          cy="260"
-          r={r}
-          fill="none"
-          stroke="var(--rule)"
-          strokeWidth="1"
-        />
-        <circle
-          cx="260"
-          cy="260"
-          r={r}
-          fill="none"
-          stroke="var(--lapis)"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeDasharray={circumference}
-          strokeDashoffset={circumference * 0.72}
-          opacity="0.3"
-          transform="rotate(-90 260 260)"
-        />
-      </svg>
-    </div>
-  );
-}
-
-/* The same twenty three marks the app uses for the book. */
-function Ticks() {
-  return (
-    <div className="flex justify-center gap-1.5" aria-hidden>
-      {Array.from({ length: TOTAL_LESSONS }, (_, i) => (
-        <span
-          key={i}
-          className="h-4 w-[2px] rounded-[999px]"
-          style={{ backgroundColor: i < 3 ? "var(--lapis)" : "var(--rule)" }}
-        />
-      ))}
-    </div>
-  );
-}
-
-/* A review card, in the same materials the review screen uses. */
-function Specimen() {
-  return (
-    <div className="border-rule bg-surface flex w-full max-w-[380px] shrink-0 flex-col items-center gap-5 rounded-[16px] border px-8 py-10">
-      <Arabic as="p" className="text-ink text-[64px] leading-[1.7]">
-        مِفْتَاحٌ
-      </Arabic>
-      <p className="text-ink-faint text-[16px] italic">miftahun</p>
-      <hr className="border-rule w-20 border-t" />
-      <p className="text-ink text-[24px] leading-snug">key</p>
-
-      <div className="grid w-full grid-cols-4 gap-2 pt-2">
-        {STEPS.map((step) => (
-          <div
-            key={step.label}
-            className="flex flex-col items-center gap-1 rounded-[12px] border py-2"
-            style={{
-              borderColor: step.done ? "var(--lapis)" : "var(--rule)",
-              backgroundColor: step.done ? "var(--lapis-wash)" : "transparent",
-            }}
-          >
-            <span
-              className="text-[13px] font-medium"
-              style={{ color: step.done ? "var(--lapis)" : "var(--ink-faint)" }}
-            >
-              {step.label}
-            </span>
+        </section>
+        <footer className="foot">
+          <div className="wrap">
+            <div className="foot__row glass">
+              <Brand />
+              <FootLinks />
+              <Credits />
+            </div>
           </div>
-        ))}
+        </footer>
       </div>
-    </div>
-  );
-}
-
-function Point({
-  title,
-  children,
-}: {
-  title: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <li className="flex flex-col gap-2">
-      <h3 className="text-ink text-[18px] font-medium">{title}</h3>
-      <p className="text-ink-soft text-[16px] leading-relaxed">{children}</p>
-    </li>
+    </SiteShell>
   );
 }

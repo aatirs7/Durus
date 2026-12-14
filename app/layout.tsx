@@ -104,7 +104,7 @@ function metadataFor(
 ): Metadata {
   return {
     title: "Durus",
-    description: "Arabic revision for the Madinah Arabic course",
+    description: "Durus, an app to read, memorize and understand the Quran.",
     appleWebApp: {
       capable: true,
       title: "Durus",

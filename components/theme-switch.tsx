@@ -6,6 +6,8 @@ import { useEffect, useState } from "react";
 
 /* The review card face stays bare. Nothing to tap but the card. */
 const HIDDEN_ON = ["/review"];
+/* The public pages carry their own switch, with the app's three looks. */
+const SITE = ["/", "/privacy", "/support"];
 
 /*
   A sun and a moon in the corner of every screen. It sits fixed rather
@@ -23,7 +25,7 @@ export function ThemeSwitch() {
 
   useEffect(() => setMounted(true), []);
 
-  if (HIDDEN_ON.some((p) => pathname.startsWith(p))) return null;
+  if (HIDDEN_ON.some((p) => pathname.startsWith(p)) || SITE.includes(pathname)) return null;
 
   // Render the frame before mount so nothing jumps in, but leave it
   // empty, because the resolved theme is not known on the server.

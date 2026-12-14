@@ -44,6 +44,7 @@ export function DesktopShell({
   if (
     pathname === "/" ||
     pathname === "/privacy" ||
+    pathname === "/support" ||
     pathname.startsWith("/sign-in") ||
     pathname.startsWith("/sign-up")
   ) {
