@@ -663,10 +663,8 @@ html:has(.site) body {
   .hero .wrap {
     grid-template-columns: minmax(0, 1fr);
   }
-  /* On a phone the hero phone sits under the words, standing in the flowers. */
   .hero__phone {
-    justify-self: center;
-    margin-top: 8px;
+    display: none;
   }
 }
 @media (max-width: 640px) {
@@ -677,10 +675,7 @@ html:has(.site) body {
     --fs: 1;
   }
   .hero .wrap {
-    padding-top: 104px;
-  }
-  .hero {
-    min-height: 0;
+    padding-top: 112px;
   }
   .hero__text {
     gap: 18px;
@@ -2164,5 +2159,21 @@ html:not([data-look]):has(.site) .screen__breath {
   }
   .split {
     gap: 36px;
+  }
+}
+
+/*
+  Phones and tablets: the hero fills the whole screen, under Safari's floating
+  toolbar too (lvh, not svh), so the flowers reach the bottom edge.
+*/
+@media (max-width: 1023px) {
+  .hero {
+    min-height: 100vh;
+    min-height: 100lvh;
+    display: flex;
+    flex-direction: column;
+  }
+  .hero > .wrap {
+    flex: 1;
   }
 }
