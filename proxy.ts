@@ -1,5 +1,7 @@
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
-import { NextResponse } from "next/server";
+import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
+
+import { isCorsPath, preflightResponse, withCors } from "@/lib/cors";
 
 /*
   In Next 16 the middleware convention was renamed to proxy and runs on the Node
@@ -37,7 +39,7 @@ const isPublic = createRouteMatcher([
   "/api/webhooks(.*)",
 ]);
 
-export default clerkMiddleware(async (auth, request) => {
+const clerk = clerkMiddleware(async (auth, request) => {
   const { userId } = await auth();
 
   /*
@@ -61,6 +63,24 @@ export default clerkMiddleware(async (auth, request) => {
     return NextResponse.redirect(signIn);
   }
 });
+
+/*
+  CORS for the app's API (lib/cors.ts), so the web app at app.durus.space can
+  call it. A preflight is answered here, before Clerk, with 204; every other
+  /api/v1 response leaves with the CORS headers added.
+*/
+export default async function proxy(request: NextRequest, event: NextFetchEvent) {
+  if (!isCorsPath(request.nextUrl.pathname)) return clerk(request, event);
+  const origin = request.headers.get("origin");
+  if (request.method === "OPTIONS") return preflightResponse(origin);
+  const response = (await clerk(request, event)) ?? NextResponse.next();
+  try {
+    return withCors(response, origin);
+  } catch {
+    /* A response with fixed headers (a redirect) leaves as it is. */
+    return response;
+  }
+}
 
 export const config = {
   matcher: [
