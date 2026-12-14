@@ -27,7 +27,8 @@ function qf(env: Record<string, string | undefined>): QfClient {
 }
 
 /* A day at the edge, not a month: a reader's "Not a good match" rewrites the kept answer, and the fix should reach everyone soon. */
-const ASK_CACHE = "public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400";
+/* At the edge a day, then served at once while it refreshes, for a week more (owner, 14 Dec: as fast as possible). */
+const ASK_CACHE = "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800";
 /* Vercel's edge keeps a surah for a day, so Quran Foundation sees one request
    per surah per day rather than one per reader. */
 const json = (body: unknown, status = 200, cache = "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800") =>
