@@ -92,9 +92,10 @@ export default function PrivacyPage() {
       <Section title="Location and prayer times">
         <P>
           If you ask for prayer times, Durus asks once for your approximate
-          location. The times are worked out on your phone; the location is
-          kept only on your phone, rounded to about a kilometre, and is never
-          sent to us or anyone else. The widgets and the Live Activity read the
+          location. The times are worked out on your phone, and the location is
+          kept only on your phone, rounded to about a kilometre. It is never
+          sent to us; to show the name of your city, your phone asks
+          Apple&apos;s map service once, under Apple&apos;s privacy policy. The widgets and the Live Activity read the
           same times from your phone. You can turn location off in iOS
           Settings at any time.
         </P>
