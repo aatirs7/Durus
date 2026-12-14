@@ -203,7 +203,7 @@ export function ReaderScreen() {
         </span>
       </div>
       <div style={{ marginTop: 18 }}>
-        {f.ayahs.slice(0, 6).map((a) => (
+        {f.ayahs.slice(0, 5).map((a) => (
           <div key={a.ayah} className="rd-ayah">
             <div className="wbw" lang="ar">
               {(a.words ?? []).map((w, i) => (
