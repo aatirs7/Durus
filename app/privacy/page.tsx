@@ -19,7 +19,7 @@ import { CONTACT_EMAIL } from "@/lib/contact";
 */
 
 /* Bump when the substance changes, not when the wording is tidied. */
-const UPDATED = "4 December 2026";
+const UPDATED = "14 December 2026";
 
 export const metadata: Metadata = {
   title: "Privacy, Durus",
@@ -127,9 +127,19 @@ export default function PrivacyPage() {
         </P>
       </Section>
 
+      <Section title="Error reports">
+        <P>
+          If something in the app breaks, it sends the Durus server a short
+          error report: what went wrong in the code, the app version, and the
+          iOS version. It never includes your name, account, device, location,
+          searches or anything you typed, and it is not linked to you. Reports
+          are used only to fix bugs.
+        </P>
+      </Section>
+
       <Section title="What is not collected">
         <P>
-          There is no analytics, no advertising, no tracking of any kind, and no
+          Apart from those error reports, there is no analytics, no advertising, no tracking of any kind, and no
           third-party SDK watching what you do. Nothing is sold or shared for
           marketing. Reminders are scheduled by your own phone; Durus is not told
           whether a reminder was delivered, opened or ignored.
