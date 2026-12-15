@@ -19,7 +19,7 @@ import { CONTACT_EMAIL } from "@/lib/contact";
 */
 
 /* Bump when the substance changes, not when the wording is tidied. */
-const UPDATED = "14 December 2026";
+const UPDATED = "15 December 2026";
 
 export const metadata: Metadata = {
   title: "Privacy, Durus",
@@ -137,9 +137,19 @@ export default function PrivacyPage() {
         </P>
       </Section>
 
+      <Section title="Search timing">
+        <P>
+          Until 15 January 2027, each Quran search records how long it took to
+          show: the words searched (which the search sends anyway), the time
+          in milliseconds, and how it was answered. Nothing about you, your
+          device or your account goes with it. It is used only to make search
+          faster.
+        </P>
+      </Section>
+
       <Section title="What is not collected">
         <P>
-          Apart from those error reports, there is no analytics, no advertising, no tracking of any kind, and no
+          Apart from those error reports and search timings, there is no analytics, no advertising, no tracking of any kind, and no
           third-party SDK watching what you do. Nothing is sold or shared for
           marketing. Reminders are scheduled by your own phone; Durus is not told
           whether a reminder was delivered, opened or ignored.
