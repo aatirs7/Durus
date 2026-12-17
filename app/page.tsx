@@ -27,6 +27,7 @@ const DESCRIPTION =
   "Durus is a free iPhone app for the Quran. Search it in your own words, read it word by word, learn its Arabic and keep your daily prayers. No account needed.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://durus.space"),
   title: "Durus, an app to read, memorize and understand the Quran",
   description: DESCRIPTION,
   openGraph: {
@@ -36,6 +37,8 @@ export const metadata: Metadata = {
     siteName: "Durus",
     type: "website",
   },
+  /* The picture is app/opengraph-image.png; without this card a shared link shows only a small square. */
+  twitter: { card: "summary_large_image" },
 };
 
 /* The old web app pins zoom for its drills; the public pages let people zoom. */
