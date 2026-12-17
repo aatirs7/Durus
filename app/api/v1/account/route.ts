@@ -1,6 +1,7 @@
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { NextResponse } from "next/server";
 
+import { db } from "@/db";
 import { poolDb } from "@/db/pool";
 import { profiles } from "@/db/schema";
 import { authenticate } from "@/lib/api-auth";
@@ -41,6 +42,9 @@ export async function DELETE(request: Request) {
     .update(profiles)
     .set({ deletedAt: new Date() })
     .where(eq(profiles.id, auth.profileId));
+
+  /* The account's progress backup goes too (app/api/v1/progress). The table may not exist yet. */
+  await db.execute(sql`DELETE FROM "progress_backups" WHERE "owner" = ${`u:${auth.clerkUserId}`}`).catch(() => undefined);
 
   /*
     A failure here is reported, not swallowed.
