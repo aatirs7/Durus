@@ -10,6 +10,7 @@
   support URL, and a support page with no way to reach anyone is the sort of
   thing App Review sends back.
 
-  The domain's mail records forward it to the owner's inbox.
+  The owner's inbox directly (owner, 16 Dec): hello@durus.space never got
+  its forwarding set up, so mail sent there went nowhere.
 */
-export const CONTACT_EMAIL = "hello@durus.space";
+export const CONTACT_EMAIL = "elysiumventuresgroup@gmail.com";
