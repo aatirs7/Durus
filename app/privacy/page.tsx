@@ -19,7 +19,7 @@ import { CONTACT_EMAIL } from "@/lib/contact";
 */
 
 /* Bump when the substance changes, not when the wording is tidied. */
-const UPDATED = "15 December 2026";
+const UPDATED = "16 December 2026";
 
 export const metadata: Metadata = {
   title: "Privacy, Durus",
@@ -56,10 +56,25 @@ export default function PrivacyPage() {
 
       <Section title="Without an account">
         <P>
-          Everything stays on your phone: what you have marked as memorized, your
-          reading place and bookmarks, your Barakah practices and prayers, your
-          lessons and reviews, your recent searches, the name you give for the
-          greeting, and your settings. Durus does not receive any of it.
+          Your reading place, your Barakah practices and prayers, your lessons
+          and reviews, your recent searches, the name you give for the
+          greeting, and your settings stay on your phone. Durus does not
+          receive any of it.
+        </P>
+      </Section>
+
+      <Section title="Progress backup">
+        <P>
+          So that deleting the app does not lose your work, Durus keeps a copy
+          of <strong>what you have marked as memorized or understood</strong>,{" "}
+          <strong>the tests you have passed</strong> and{" "}
+          <strong>your bookmarks</strong> on the Durus server. Without an
+          account the copy is filed under a random key kept in your
+          phone&apos;s keychain; the server keeps only a scrambled form of that
+          key and nothing that says who you are. With an account it is also
+          filed under your account, so it follows you to a new phone. You can
+          turn backup off in Settings, This phone, which deletes the copy, and
+          deleting your account deletes it too.
         </P>
       </Section>
 
@@ -70,8 +85,8 @@ export default function PrivacyPage() {
           <strong>lesson and review history</strong> (which word you answered,
           when, whether it was right and how long you took), your{" "}
           <strong>course settings</strong>, and an identifier for each device, so
-          your progress follows you to a new phone. Memorization marks, Barakah
-          and searches still stay on the phone.
+          your progress follows you to a new phone. Barakah and searches still
+          stay on the phone.
         </P>
       </Section>
 
