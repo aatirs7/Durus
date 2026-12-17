@@ -142,6 +142,18 @@ export default function PrivacyPage() {
         </P>
       </Section>
 
+      <Section title="Usage counts">
+        <P>
+          Once a day the app sends how many times each screen and a few
+          features (search, reciting, the memorization test, a reading layer)
+          were opened the day before. Nothing else goes with it: no account,
+          no device identifier, nothing you typed and no ayahs. The server adds
+          the numbers to the totals for that day across every phone, so one
+          phone&apos;s use cannot be told apart. You can turn this off in
+          Settings, This phone.
+        </P>
+      </Section>
+
       <Section title="Error reports">
         <P>
           If something in the app breaks, it sends the Durus server a short
