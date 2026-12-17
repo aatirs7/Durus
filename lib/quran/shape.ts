@@ -65,7 +65,7 @@ export type RawVerse = {
   audio?: { url: string; segments?: [number, number, number, number][] };
 };
 
-const absolute = (base: string, path: string) => (/^https?:\/\//.test(path) ? path : base + path.replace(/^\//, ""));
+const absolute = (base: string, path: string) => (/^https?:\/\//.test(path) ? path : path.startsWith("//") ? `https:${path}` : base + path.replace(/^\//, ""));
 
 /*
   Translation text to parts. Footnote marks become their own parts so the app
@@ -113,7 +113,7 @@ export function normalizeVerse(v: RawVerse, translationId: number | null): QfAya
     key: v.verse_key,
     words,
     translation: t ? parseTranslation(t.text) : null,
-    audio: v.audio?.url ? { url: absolute(VERSE_AUDIO_BASE, v.audio.url), segments: v.audio.segments ?? [] } : null,
+    audio: v.audio?.url ? { url: absolute(VERSE_AUDIO_BASE, v.audio.url), segments: (v.audio.segments ?? []).map((g) => g.map(Number) as typeof g) } : null,
   };
 }
 
