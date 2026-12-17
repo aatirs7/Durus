@@ -92,7 +92,7 @@ export default function Home() {
           <Meadow stems={70} short={1.7} petals={12} wind />
           <div className="wrap">
             <div className="hero__text" data-enter>
-              <span className="label">A Quran app for iPhone</span>
+              <span className="label">Out now on the App Store. Free, no ads.</span>
               <h1 id="hero-title">Read, memorize and understand the Quran.</h1>
               <p className="lead">{DESCRIPTION}</p>
               <div className="actions">

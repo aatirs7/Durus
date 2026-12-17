@@ -7,7 +7,7 @@
   is not a link. When it is set, the same button links there and reads
   "Get it on the App Store".
 */
-export const APP_STORE_URL: string | null = null;
+export const APP_STORE_URL: string | null = "https://apps.apple.com/app/durus-quran-and-arabic/id6805107973";
 
 /* Durus in the browser, built separately from this site. Null hides the
    button until app.durus.space is live. */
