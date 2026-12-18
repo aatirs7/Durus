@@ -27,6 +27,8 @@ const store: AskStore = {
   only in this server's environment (QF_CLIENT_ID, QF_CLIENT_SECRET, QF_ENV).
 */
 export const runtime = "nodejs";
+/* A search may wait on two models in turn; the server gives up by itself at about 19 s. */
+export const maxDuration = 30;
 
 /*
   Picking the fastest model (lib/quran/ask.ts bySpeed): each server instance
