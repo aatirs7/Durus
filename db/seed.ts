@@ -7,11 +7,26 @@
 import { eq, sql } from "drizzle-orm";
 import { db } from "./index";
 import { cards, lessons } from "./schema";
-import { LESSON_TITLES, SEED_LESSONS } from "./seed-data/lessons-1-4";
+import {
+  LESSON_TITLES,
+  SEED_LESSONS,
+  type SeedBookLesson,
+} from "./seed-data/lessons-1-4";
 import { SEED_LESSONS_5_23 } from "./seed-data/lessons-5-23";
+import { BOOK_2_LESSONS } from "./seed-data/book2";
+import { BOOKS, bookOf } from "../lib/books";
 import { parseCards } from "../lib/parse-cards";
 
-const TOTAL_LESSONS = 23;
+/* Book 1, whose titles are LESSON_TITLES and whose cards are the two files
+   above. Its length is lib/books.ts's to say. */
+const TOTAL_LESSONS = BOOKS[0].count;
+
+/*
+  The books after the first, each from the module scripts/emit-book.ts writes
+  for it. A book that has not been emitted yet is an empty list and seeds
+  nothing. A further book is one more import and one more entry here.
+*/
+const FURTHER_BOOKS: SeedBookLesson[][] = [BOOK_2_LESSONS];
 /*
   Which lesson the gate starts at. Cards for every lesson in the seed
   data are inserted regardless, because the queue only ever draws from
@@ -32,7 +47,40 @@ async function main() {
     on (lessonId, arabic) and the second pass simply adds the ones the first
     did not have.
   */
-  const allLessons = [...SEED_LESSONS, ...SEED_LESSONS_5_23];
+  const bookOne = [...SEED_LESSONS, ...SEED_LESSONS_5_23];
+  const further = FURTHER_BOOKS.flat();
+
+  /*
+    Checked before anything is written. A later book's lesson has to carry a
+    number that belongs to a later book, and the lesson number it claims
+    inside that book has to agree with it: a module emitted for the wrong book
+    would otherwise overwrite Book 1's titles and notes, since lessons upsert
+    on number.
+  */
+  for (const l of further) {
+    const place = bookOf(l.number);
+    if (!place || place.book === 1 || place.lesson !== l.lessonInBook) {
+      throw new Error(
+        `seed data: lesson number ${l.number} (lesson ${l.lessonInBook} in its book) is not a lesson of a later book`,
+      );
+    }
+    const { errors } = parseCards(l.block);
+    if (errors.length > 0) {
+      for (const e of errors) console.error(`lesson ${l.number}: ${e.message}`);
+      throw new Error(`lesson ${l.number} has ${errors.length} bad lines`);
+    }
+  }
+  if (new Set(further.map((l) => l.number)).size !== further.length) {
+    throw new Error("seed data: a later book has the same lesson number twice");
+  }
+
+  /*
+    Book 1 first and the later books after it, each in lesson order. The card
+    loop below walks this list as it stands, and card ids are handed out in
+    the order cards are inserted, so this order is the order a learner meets
+    the words.
+  */
+  const allLessons = [...bookOne, ...further];
 
   /*
     Empty notes are SKIPPED rather than stored.
@@ -42,7 +90,7 @@ async function main() {
     vocabulary was added to it.
   */
   const grammarNotes = new Map<number, string>();
-  for (const l of allLessons) {
+  for (const l of bookOne) {
     if (l.grammarNote.trim()) grammarNotes.set(l.number, l.grammarNote);
   }
 
@@ -66,15 +114,52 @@ async function main() {
         },
       });
   }
-  console.log(`lessons: ${TOTAL_LESSONS} rows present`);
+  console.log(`lessons: ${TOTAL_LESSONS} rows present for book 1`);
 
   const lessonRows = await db.select().from(lessons);
   const lessonIdByNumber = new Map(lessonRows.map((l) => [l.number, l.id]));
+
+  /*
+    A later book's lesson row is written just before that lesson's cards, not
+    with all the other rows up front.
+
+    The site treats a book lesson with no cards as a revision lesson and lets
+    a learner open it, so thirty one rows sitting there while their cards
+    were still going in, or after a run that stopped half way, would all read
+    as revision lessons. Written one at a time, a run that stops leaves whole
+    lessons behind it and at most the one it was on short of cards.
+
+    Same upsert on number as Book 1, with the titles and the note the lesson
+    carries. unlockedAt is left alone on a row that exists, and a new row
+    starts locked: the gate reaches these lessons one at a time from lesson
+    23. A real revision lesson is a row like any other with an empty block.
+  */
+  const furtherNumbers = new Set(further.map((l) => l.number));
+  async function upsertFurther(l: SeedBookLesson): Promise<number> {
+    const note = l.grammarNote.trim() ? l.grammarNote : null;
+    const [row] = await db
+      .insert(lessons)
+      .values({
+        number: l.number,
+        titleAr: l.titleAr,
+        titleEn: l.titleEn,
+        grammarNote: note,
+      })
+      .onConflictDoUpdate({
+        target: lessons.number,
+        set: { titleAr: l.titleAr, titleEn: l.titleEn, grammarNote: note },
+      })
+      .returning({ id: lessons.id });
+    return row.id;
+  }
 
   let inserted = 0;
   let skipped = 0;
 
   for (const seed of allLessons) {
+    if (furtherNumbers.has(seed.number)) {
+      lessonIdByNumber.set(seed.number, await upsertFurther(seed as SeedBookLesson));
+    }
     const lessonId = lessonIdByNumber.get(seed.number);
     if (!lessonId) throw new Error(`lesson ${seed.number} is missing`);
 
@@ -122,6 +207,9 @@ async function main() {
     .select({ count: sql<number>`count(*)::int` })
     .from(cards);
 
+  if (further.length > 0) {
+    console.log(`lessons: ${further.length} rows present for the later books`);
+  }
   console.log(`cards: ${inserted} inserted, ${skipped} already present`);
   console.log(`cards total: ${count}`);
 

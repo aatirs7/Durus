@@ -1,7 +1,9 @@
 import { and, asc, eq, lte, sql } from "drizzle-orm";
+import { cache } from "react";
 import { db } from "@/db";
 import { cardHearts, cardStates, cards, lessons } from "@/db/schema";
-import { MATURE_DAYS, maturityOf, type Maturity } from "./constants";
+import { BOOKS } from "./books";
+import { maturityOf, type Maturity } from "./constants";
 import { requireProfileId } from "./session";
 
 /*
@@ -10,12 +12,31 @@ import { requireProfileId } from "./session";
   module pulls in the Neon client.
 */
 export {
-  TOTAL_LESSONS,
   MATURE_DAYS,
   MATURITY_COLOR,
   maturityOf,
   type Maturity,
 } from "./constants";
+
+/*
+  The highest book lesson number in the database: 23 while only Book 1 is
+  there, 54 once Book 2 is. Everything that used to count to a fixed 23 asks
+  this instead, so the site follows the content rather than a constant.
+
+  Cached for one request only (React cache), never across requests: Book 2's
+  rows are inserted straight into the database after the code is live, and
+  the very next page load has to see them.
+
+  An empty table answers Book 1's length, so nothing divides by or loops to
+  zero before the first seed.
+*/
+export const getLastBookLesson = cache(async (): Promise<number> => {
+  const [row] = await db
+    .select({ max: sql<number | null>`max(${lessons.number})::int` })
+    .from(lessons)
+    .where(eq(lessons.deck, "book"));
+  return row?.max ?? BOOKS[0].count;
+});
 
 export type LessonRow = {
   number: number;

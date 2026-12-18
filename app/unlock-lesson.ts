@@ -4,7 +4,8 @@ import { and, eq, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { db } from "@/db";
 import { cards, lessons, settings } from "@/db/schema";
-import { TOTAL_LESSONS } from "@/lib/constants";
+import { bookOf, booksAvailable, lastOfBook, lessonLabel } from "@/lib/books";
+import { getLastBookLesson } from "@/lib/lessons";
 import { getSettingsFor, requireProfileId } from "@/lib/session";
 
 /*
@@ -17,24 +18,41 @@ import { getSettingsFor, requireProfileId } from "@/lib/session";
 */
 
 export type NextLesson =
-  | { state: "ready"; number: number; titleEn: string; cardCount: number }
-  /* The lesson exists in the book but its words are not written yet. */
-  | { state: "coming-soon"; number: number }
-  /* Lesson 23 is the end of Book 1. */
-  | { state: "finished" }
+  /* label is the lesson's name on screen, "Lesson 5" or "Book 2, Lesson 5". */
+  | { state: "ready"; number: number; label: string; titleEn: string; cardCount: number }
+  /* The lesson belongs to a book but is not in the database yet. */
+  | { state: "coming-soon"; number: number; label: string }
+  /* The last lesson of the last book that has lessons. */
+  | { state: "finished"; book: number }
   | null;
 
 /*
-  The next lesson, but only once its cards have actually been seeded.
-  Offering to unlock an empty lesson would just produce a silent
-  no-change, which reads as a broken button.
+  The next lesson, once it is in the database.
+
+  Where the lessons stop is asked of the database, not written down here, so
+  lesson 23 leads on to 24 the moment 24 exists and is the end of Book 1 until
+  then.
 */
 export async function getNextLesson(): Promise<NextLesson> {
   const profileId = await requireProfileId();
   const config = await getSettingsFor(profileId);
   const number = config.currentLesson + 1;
 
-  if (number > TOTAL_LESSONS) return { state: "finished" };
+  const last = await getLastBookLesson();
+  const available = booksAvailable(last);
+  const label = lessonLabel(number, available);
+
+  if (number > last) {
+    /*
+      Past the last lesson there is. That is the end of a book only when the
+      book is all there; a book that is part way in has more coming.
+    */
+    const place = bookOf(last);
+    if (!place || last === lastOfBook(place.book)) {
+      return { state: "finished", book: place?.book ?? 1 };
+    }
+    return { state: "coming-soon", number, label };
+  }
 
   const [row] = await db
     .select({
@@ -44,18 +62,24 @@ export async function getNextLesson(): Promise<NextLesson> {
     })
     .from(lessons)
     .leftJoin(cards, eq(cards.lessonId, lessons.id))
-    .where(eq(lessons.number, number))
+    .where(and(eq(lessons.number, number), eq(lessons.deck, "book")))
     .groupBy(lessons.number, lessons.titleEn);
 
-  /*
-    A lesson with no cards has not been typed up yet. Say so rather than
-    offering a button that would open an empty lesson.
-  */
-  if (!row || row.cardCount === 0) return { state: "coming-soon", number };
+  /* A gap in the numbering: the lesson after it exists but this one does not. */
+  if (!row) return { state: "coming-soon", number, label };
 
+  /*
+    A lesson with no cards is NOT held back. Book 2 has revision lessons that
+    teach no new words, and they still have to be opened or the learner is
+    stuck in front of them for good. The seed writes a later book's lesson
+    row just before that lesson's cards, so a row with no cards is a revision
+    lesson and not one still waiting for its words (bar the one lesson a seed
+    run is in the middle of).
+  */
   return {
     state: "ready",
     number: row.number,
+    label,
     titleEn: row.titleEn,
     cardCount: row.cardCount,
   };
@@ -91,6 +115,9 @@ export async function unlockNextLesson() {
 
   return {
     ok: true as const,
-    message: `Lesson ${next.number} is open, ${next.cardCount} cards.`,
+    message:
+      next.cardCount === 0
+        ? `${next.label} is open. It is a revision lesson with no new words.`
+        : `${next.label} is open, ${next.cardCount} cards.`,
   };
 }

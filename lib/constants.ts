@@ -10,7 +10,11 @@
   Anything a "use client" file needs belongs here, not in lib/lessons.
 */
 
-export const TOTAL_LESSONS = 23;
+/*
+  There is no lesson count here any more. How many lessons exist is asked of
+  the database (getLastBookLesson in lib/lessons.ts) and passed to client
+  components as a prop; which book a number belongs to is lib/books.ts.
+*/
 
 /* Interval over 21 days counts as mature, per the stats spec. */
 export const MATURE_DAYS = 21;

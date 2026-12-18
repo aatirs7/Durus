@@ -24,7 +24,7 @@ const corpus: Card[] = SEED_LESSONS.flatMap((lesson) =>
 );
 
 /*
-  Four entries where the corpus writes a prefix as its own word - "a hadha" for
+  Three entries where the corpus writes a prefix as its own word - "a hadha" for
   أَهٰذَا, "wa dhalika" for وَذٰلِكَ - and one where the corpus itself is wrong.
 
   The prefixes cannot be split by rule: the same fathah-carrying waw that is a
@@ -32,8 +32,11 @@ const corpus: Card[] = SEED_LESSONS.flatMap((lesson) =>
   hamzah that asks a question in أَذٰلِكَ is the first letter of أَيْنَ. Guessing
   would corrupt ordinary vocabulary to tidy up four phrases, so both readings
   are allowed to stand and this list records why.
+
+  وَالبَيْتُ used to be on this list and no longer is: a prefix written onto the
+  ARTICLE can be told apart, and the generator now reads it as the corpus does.
 */
-const PREFIX_CONVENTION = new Set(["أَهٰذَا بَيْتٌ؟", "هٰذَا بَيْتٌ وَذٰلِكَ مَسْجِدٌ", "أَذٰلِكَ كَلْبٌ؟ لَا، ذٰلِكَ قِطٌّ", "وَالبَيْتُ"]);
+const PREFIX_CONVENTION = new Set(["أَهٰذَا بَيْتٌ؟", "هٰذَا بَيْتٌ وَذٰلِكَ مَسْجِدٌ", "أَذٰلِكَ كَلْبٌ؟ لَا، ذٰلِكَ قِطٌّ"]);
 
 /*
   A typo in the book's own key, kept as a test so nobody "fixes" the generator
@@ -97,6 +100,71 @@ describe("transliterate", () => {
 
     it("doubles a shaddah", () => {
       expect(transliterate("قِطٌّ")).toBe("qittun");
+    });
+
+    /* What Book 2 brought that Book 1 did not have. */
+    it("reads a verb pair as two words", () => {
+      expect(transliterate("كَتَبَ يَكْتُبُ")).toBe("kataba yaktubu");
+    });
+
+    it("does not read the alif maqsurah that seats a tanwin", () => {
+      expect(transliterate("مُوسًى")).toBe("musan");
+      expect(transliterate("مَعْنًى")).toBe("manan");
+      expect(transliterate("مُسْتَشْفًى")).toBe("mustashfan");
+      /* The tanwin written on the seat rather than before it. */
+      expect(transliterate("مُوسىً")).toBe("musan");
+      /* An alif seat was always silent and still is. */
+      expect(transliterate("كِتَابًا")).toBe("kitaban");
+    });
+
+    it("still reads an ordinary alif maqsurah as a long a", () => {
+      expect(transliterate("مَشَى يَمْشِي")).toBe("masha yamshi");
+      expect(transliterate("مُوسَىٰ")).toBe("musa");
+    });
+
+    it("reads a defective noun's tanwin on its last consonant", () => {
+      expect(transliterate("غَالٍ")).toBe("ghalin");
+    });
+
+    it("reads a vowelled linking alif as its vowel", () => {
+      expect(transliterate("اِجْلِسْ")).toBe("ijlis");
+      expect(transliterate("اُكْتُبْ")).toBe("uktub");
+    });
+
+    it("reads the relative pronouns with their doubled lam", () => {
+      expect(transliterate("الَّذِي")).toBe("alladhi");
+      expect(transliterate("الَّتِي")).toBe("allati");
+      expect(transliterate("الرَّجُلُ الَّذِي خَرَجَ")).toBe("ar-rajulu lladhi kharaja");
+    });
+
+    it("reads a prefix on the article as its own word", () => {
+      expect(transliterate("وَالبَيْتُ")).toBe("wa l-baytu");
+      expect(transliterate("بِالجَامِعَةِ")).toBe("bi l-jamiati");
+      expect(transliterate("كَالمَسْجِدِ")).toBe("ka l-masjidi");
+      expect(transliterate("وَالشَّمْسُ")).toBe("wa sh-shamsu");
+      expect(transliterate("وَاللّٰهِ")).toBe("wa l-lahi");
+    });
+
+    it("reads li on the article the same way, with the alif that is not written", () => {
+      expect(transliterate("لِلطَّالِبِ")).toBe("li t-talibi");
+      expect(transliterate("لِلْمُدَرِّسِ")).toBe("li l-mudarrisi");
+      expect(transliterate("لِلمُدَرِّسِ")).toBe("li l-mudarrisi");
+      /* Not the article: the lam is doubled, or carries a vowel. */
+      expect(transliterate("لِلّٰهِ")).toBe("lillahi");
+      expect(transliterate("لِلَّذِي")).toBe("lilladhi");
+      expect(transliterate("لِلَيْلَةٍ")).toBe("lilaylatin");
+    });
+
+    it("leaves a word that only looks like a prefixed article alone", () => {
+      expect(transliterate("وَالِدٌ")).toBe("walidun");
+      expect(transliterate("كَالَ يَكِيلُ")).toBe("kala yakilu");
+      expect(transliterate("وَلَدٌ")).toBe("waladun");
+      expect(transliterate("بَابٌ")).toBe("babun");
+    });
+
+    it("drops a trailing exclamation mark and keeps a comma inside", () => {
+      expect(transliterate("اِجْلِسْ!")).toBe("ijlis");
+      expect(transliterate("نَعَمْ، ذَهَبْتُ")).toBe("naam, dhahabtu");
     });
   });
 });

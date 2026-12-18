@@ -8,7 +8,8 @@ import {
   Rule,
   Screen,
 } from "@/components/ui";
-import { MATURITY_COLOR, getLesson } from "@/lib/lessons";
+import { booksAvailable, lessonLabel } from "@/lib/books";
+import { MATURITY_COLOR, getLastBookLesson, getLesson } from "@/lib/lessons";
 import { getSettings } from "@/lib/queue";
 
 export const dynamic = "force-dynamic";
@@ -27,11 +28,15 @@ export default async function LessonPage({
   if (!data) notFound();
 
   const { lesson, cards } = data;
+  const label = lessonLabel(
+    lesson.number,
+    booksAvailable(await getLastBookLesson()),
+  );
 
   return (
     <Screen className="gap-8 py-10">
       <div className="flex flex-col gap-2">
-        <Eyebrow>Lesson {lesson.number}</Eyebrow>
+        <Eyebrow>{label}</Eyebrow>
         <Arabic as="p" className="text-ink text-[32px] leading-[2]">
           {lesson.titleAr}
         </Arabic>
@@ -50,9 +55,13 @@ export default async function LessonPage({
 
       <Rule />
 
+      {/*
+        A lesson with no cards is a revision lesson: it has its note and
+        nothing to drill, so it says so and offers no drill button.
+      */}
       {cards.length === 0 ? (
         <p className="text-ink-soft text-[16px]">
-          No cards in Lesson {lesson.number} yet. Add them after class.
+          This is a revision lesson. It has no new words.
         </p>
       ) : (
         /*
@@ -83,11 +92,13 @@ export default async function LessonPage({
         </ul>
       )}
 
-      <div className="flex flex-col gap-3">
-        <ButtonLink href={`/review?lesson=${lesson.number}`}>
-          Drill this lesson only
-        </ButtonLink>
-      </div>
+      {cards.length === 0 ? null : (
+        <div className="flex flex-col gap-3">
+          <ButtonLink href={`/review?lesson=${lesson.number}`}>
+            Drill this lesson only
+          </ButtonLink>
+        </div>
+      )}
 
       <Link href="/lessons" className="text-lapis text-[16px] underline-offset-4">
         All lessons

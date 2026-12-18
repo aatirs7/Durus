@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { TOTAL_LESSONS } from "@/lib/constants";
+import { BOOKS } from "@/lib/books";
 
 /*
   The same fork the app's onboarding asks, asked here first.
@@ -23,10 +23,17 @@ import { TOTAL_LESSONS } from "@/lib/constants";
 
 type Path = "class" | "self";
 
+/*
+  The last sentence of the class copy is written to be true whether or not
+  Book 2 is in the database, because this is static text on a page that must
+  not ask the database anything: it names Book 1's length, which is fixed, and
+  promises nothing about which later book is ready.
+*/
+
 const COPY: Record<Path, { title: string; body: string }> = {
   class: {
     title: "Arabic revision that keeps up with your class",
-    body: `Tell Durus which lesson your teacher is on and it never shows you a word from beyond it. The newest lesson stays in tight rotation for the fortnight after you reach it, because that is the one you are about to be tested on. Book 1's ${TOTAL_LESSONS} lessons today, with Book 2 and Book 3 to follow.`,
+    body: `Tell Durus which lesson your teacher is on and it never shows you a word from beyond it. The newest lesson stays in tight rotation for the fortnight after you reach it, because that is the one you are about to be tested on. It starts with the ${BOOKS[0].count} lessons of Book 1, and the later books are added as they are ready.`,
   },
   self: {
     title: "Learn Fusha Arabic from the beginning",

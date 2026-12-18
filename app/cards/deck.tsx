@@ -5,6 +5,7 @@ import { Arabic } from "@/components/arabic";
 import { ExitDrill } from "@/components/exit-drill";
 import { Button, ButtonLink, Eyebrow } from "@/components/ui";
 import { isPlainKey, isTyping, overlayOpen } from "@/lib/keys";
+import { lessonLabel } from "@/lib/books";
 import type { StudyCard } from "@/lib/lessons";
 import { setHeart } from "./actions";
 
@@ -33,7 +34,14 @@ import { setHeart } from "./actions";
 */
 const CARD_HEIGHT = "clamp(300px, 46dvh, 420px)";
 
-export function CardsDeck({ cards }: { cards: StudyCard[] }) {
+export function CardsDeck({
+  cards,
+  booksAvailable,
+}: {
+  cards: StudyCard[];
+  /* How many books have lessons, so a card can say which book it is from. */
+  booksAvailable: number;
+}) {
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
   /* Hearts answer instantly and settle with the server afterwards. */
@@ -103,7 +111,8 @@ export function CardsDeck({ cards }: { cards: StudyCard[] }) {
 
       <div className="mx-auto flex min-h-0 w-full max-w-[560px] flex-1 flex-col justify-center gap-8 overflow-y-auto px-6 pt-20 pb-6 lg:max-w-[680px]">
         <Eyebrow>
-          Lesson {card.lessonNumber} &middot; {index + 1} of {cards.length}
+          {lessonLabel(card.lessonNumber, booksAvailable)} &middot; {index + 1} of{" "}
+          {cards.length}
         </Eyebrow>
 
         <div className="relative shrink-0" style={{ height: CARD_HEIGHT }}>

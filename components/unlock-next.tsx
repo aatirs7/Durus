@@ -26,7 +26,7 @@ export function UnlockNext({ next }: { next: NextLesson }) {
   if (next.state === "finished") {
     return (
       <p className="text-ink-soft text-[15px]">
-        That is the end of Book 1.
+        That is the end of Book {next.book}.
       </p>
     );
   }
@@ -34,7 +34,7 @@ export function UnlockNext({ next }: { next: NextLesson }) {
   if (next.state === "coming-soon") {
     return (
       <p className="text-ink-faint text-[15px]">
-        Lesson {next.number} coming soon
+        {next.label} coming soon
       </p>
     );
   }
@@ -51,7 +51,7 @@ export function UnlockNext({ next }: { next: NextLesson }) {
         })
       }
     >
-      {pending ? "Opening" : `Add Lesson ${next.number}`}
+      {pending ? "Opening" : `Add ${next.label}`}
     </Button>
   );
 }

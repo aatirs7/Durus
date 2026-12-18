@@ -1,5 +1,6 @@
 import { ButtonLink, Screen } from "@/components/ui";
-import { getStudyDeck } from "@/lib/lessons";
+import { booksAvailable } from "@/lib/books";
+import { getLastBookLesson, getStudyDeck } from "@/lib/lessons";
 import { requireProfileId } from "@/lib/session";
 import { getSettings } from "@/lib/queue";
 import { CardsDeck } from "./deck";
@@ -31,5 +32,10 @@ export default async function LearnPage({ searchParams }: PageProps<"/cards">) {
     );
   }
 
-  return <CardsDeck cards={cards} />;
+  return (
+    <CardsDeck
+      cards={cards}
+      booksAvailable={booksAvailable(await getLastBookLesson())}
+    />
+  );
 }

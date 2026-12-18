@@ -1,5 +1,5 @@
 import { Arabic } from "@/components/arabic";
-import { TOTAL_LESSONS } from "@/lib/constants";
+import { BOOKS } from "@/lib/books";
 
 /*
   Durus for iPhone, shown rather than described.
@@ -63,9 +63,10 @@ function TodayScreen() {
       </div>
 
       {/* The tick strip: a progress bar that is honest about how far the book
-          goes. Same marks the app draws. */}
+          goes. Same marks the app draws. The screen drawn here is Lesson 4 of
+          Book 1, so it is Book 1's lessons it counts, whatever else exists. */}
       <div className="mt-auto flex justify-center gap-[3px]">
-        {Array.from({ length: TOTAL_LESSONS }, (_, i) => (
+        {Array.from({ length: BOOKS[0].count }, (_, i) => (
           <span
             key={i}
             className="h-2 w-[1.5px] rounded-[999px]"

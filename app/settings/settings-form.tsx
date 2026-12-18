@@ -5,7 +5,7 @@ import { useState, useTransition } from "react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button, Eyebrow, PageTitle, Rule, Screen } from "@/components/ui";
 import type { Settings } from "@/db/schema";
-import { TOTAL_LESSONS } from "@/lib/constants";
+import { bookOf, booksAvailable } from "@/lib/books";
 import { exportAll, updateSettings } from "./actions";
 import { PushSettings } from "./push-settings";
 import { SignOutButton } from "./sign-out-button";
@@ -15,8 +15,11 @@ export function SettingsForm({
   initial,
   vapidPublicKey,
   profileName,
+  lastLesson,
 }: {
   initial: Settings;
+  /* The highest book lesson in the database, read on the server. */
+  lastLesson: number;
   vapidPublicKey: string | null;
   profileName: string;
 }) {
@@ -47,9 +50,18 @@ export function SettingsForm({
         <Stepper
           value={config.currentLesson}
           min={1}
-          max={TOTAL_LESSONS}
+          max={lastLesson}
+          /* The lesson's number inside its book. With one book that is the
+             stored number, so nothing changes until Book 2 has lessons. */
+          format={(n) => String(bookOf(n)?.lesson ?? n)}
           onChange={(currentLesson) => patch({ currentLesson })}
         />
+        {/* Which book, only once there is more than one to be in. */}
+        {booksAvailable(lastLesson) > 1 ? (
+          <p className="text-ink-faint text-[13px]">
+            Book {bookOf(config.currentLesson)?.book ?? 1}
+          </p>
+        ) : null}
       </Field>
 
       <Field label="New cards per day">

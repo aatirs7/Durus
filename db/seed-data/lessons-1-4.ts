@@ -17,6 +17,18 @@ export type SeedLesson = {
   block: string;
 };
 
+/*
+  A lesson of a later book, as scripts/emit-book.ts writes it. It carries its
+  own titles, because LESSON_TITLES below is Book 1's, and both of its numbers:
+  number is the one in the database, unique across books, and lessonInBook is
+  the one printed in the book.
+*/
+export type SeedBookLesson = SeedLesson & {
+  lessonInBook: number;
+  titleAr: string;
+  titleEn: string;
+};
+
 export const SEED_LESSONS: SeedLesson[] = [
   {
     number: 1,

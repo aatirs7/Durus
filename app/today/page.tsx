@@ -7,7 +7,8 @@ import { ReviewHint } from "@/components/review-hint";
 import { ButtonLink, Eyebrow, Numeral } from "@/components/ui";
 import { UnlockNext } from "@/components/unlock-next";
 import { getNextLesson } from "../unlock-lesson";
-import { TOTAL_LESSONS, listLessons } from "@/lib/lessons";
+import { BOOKS, bookOf, booksAvailable, lessonLabel } from "@/lib/books";
+import { getLastBookLesson, listLessons } from "@/lib/lessons";
 import { countDue, countNewAvailable, getSettings } from "@/lib/queue";
 
 export const dynamic = "force-dynamic";
@@ -32,6 +33,16 @@ export default async function TodayPage() {
   // the one you are on.
   const lessons = await listLessons();
   const current = lessons.find((l) => l.number === config.currentLesson);
+  // How many books have lessons. While it is one, no book is named anywhere.
+  const available = booksAvailable(await getLastBookLesson());
+  // The ticks cover the book the learner is in, not every lesson there is:
+  // fifty four marks do not fit across a phone.
+  const span = bookOf(config.currentLesson) ?? {
+    book: BOOKS[0].book,
+    lesson: 1,
+    first: BOOKS[0].first,
+    count: BOOKS[0].count,
+  };
 
   /*
     Nothing scheduled. The screen does not change shape for it: the same
@@ -83,7 +94,9 @@ export default async function TodayPage() {
             <Arabic className="text-ink text-[24px] leading-[1.9]">
               {current.titleAr}
             </Arabic>
-            <span className="eyebrow">Lesson {current.number}</span>
+            <span className="eyebrow">
+              {lessonLabel(current.number, available)}
+            </span>
           </div>
         ) : (
           <span />
@@ -99,8 +112,9 @@ export default async function TodayPage() {
 
           {clear ? (
             <p className="text-ink-faint text-[15px]">
-              Nothing scheduled. Review goes over Lessons 1 to{" "}
-              {config.currentLesson}.
+              {available > 1
+                ? `Nothing scheduled. Review goes over everything up to ${lessonLabel(config.currentLesson, available)}.`
+                : `Nothing scheduled. Review goes over Lessons 1 to ${config.currentLesson}.`}
             </p>
           ) : null}
         </div>
@@ -134,7 +148,9 @@ export default async function TodayPage() {
               { href: "/cases", label: "Case drill" },
               {
                 href: `/lessons/${config.currentLesson}`,
-                label: `Lesson ${config.currentLesson}`,
+                /* The lesson's number inside its book; the masthead above
+                   already names the book when there is more than one. */
+                label: `Lesson ${bookOf(config.currentLesson)?.lesson ?? config.currentLesson}`,
               },
             ])
             .map((entry) => (
@@ -154,9 +170,16 @@ export default async function TodayPage() {
         <InstallHint />
 
         <div className="mt-auto flex flex-col items-center gap-5">
-          <LessonTicks current={config.currentLesson} />
+          <LessonTicks
+            current={config.currentLesson}
+            first={span.first}
+            count={span.count}
+          />
           <LessonTicksDesktop
             current={config.currentLesson}
+            first={span.first}
+            count={span.count}
+            available={available}
             lessons={lessons}
           />
           <div className="flex justify-center gap-6">
@@ -174,7 +197,8 @@ export default async function TodayPage() {
 }
 
 /*
-  Twenty three tick marks, no numbers. A progress bar that happens to be
+  One tick mark for each lesson of the book you are in, no numbers: twenty
+  three for Book 1, thirty one for Book 2. A progress bar that happens to be
   honest about how far the book goes.
 
   On a phone this is decoration and nothing more, because a two pixel
@@ -182,15 +206,24 @@ export default async function TodayPage() {
   outright rather than adding behaviour to it, so the mobile markup is
   untouched.
 */
-function LessonTicks({ current }: { current: number }) {
+function LessonTicks({
+  current,
+  first,
+  count,
+}: {
+  current: number;
+  first: number;
+  count: number;
+}) {
   return (
     <div className="flex justify-center gap-1.5 lg:hidden" aria-hidden>
-      {Array.from({ length: TOTAL_LESSONS }, (_, i) => (
+      {Array.from({ length: count }, (_, i) => (
         <span
           key={i}
           className="h-4 w-[2px] rounded-[999px]"
           style={{
-            backgroundColor: i < current ? "var(--lapis)" : "var(--rule)",
+            backgroundColor:
+              first + i <= current ? "var(--lapis)" : "var(--rule)",
           }}
         />
       ))}
@@ -218,28 +251,40 @@ function dateLine(now: Date, timeZone: string): string {
 }
 
 /*
-  The same twenty three ticks with a pointer over them. Each one names
+  The same ticks with a pointer over them. Each one names
   its lesson and its card count on hover and, once the lesson has been
   reached, walks through to it. Ticks past the current lesson stay dead,
   the same rule the lessons list follows.
 */
 function LessonTicksDesktop({
   current,
+  first,
+  count: length,
+  available,
   lessons,
 }: {
   current: number;
+  first: number;
+  count: number;
+  available: number;
   lessons: { number: number; cardCount: number }[];
 }) {
   const counts = new Map(lessons.map((l) => [l.number, l.cardCount]));
 
   return (
     <div className="hidden justify-center gap-1.5 lg:flex">
-      {Array.from({ length: TOTAL_LESSONS }, (_, i) => {
-        const number = i + 1;
-        const done = i < current;
-        const count = counts.get(number) ?? 0;
-        const label = `Lesson ${number}, ${
-          count === 0 ? "no cards yet" : `${count} cards`
+      {Array.from({ length }, (_, i) => {
+        const number = first + i;
+        const done = number <= current;
+        /* No row is a lesson still to come. A row with no cards is a revision
+           lesson, which is finished and simply teaches no new words. */
+        const count = counts.get(number);
+        const label = `${lessonLabel(number, available)}, ${
+          count === undefined
+            ? "no cards yet"
+            : count === 0
+              ? "no new words"
+              : `${count} cards`
         }`;
         const tick = (
           <span

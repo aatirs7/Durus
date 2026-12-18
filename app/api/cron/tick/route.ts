@@ -1,7 +1,9 @@
 import { and, eq, gte, isNull, sql } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { db } from "@/db";
-import { cardStates, lessons, profiles, reviews, settings } from "@/db/schema";
+import { cardStates, profiles, reviews, settings } from "@/db/schema";
+import { booksAvailable, lessonLabel } from "@/lib/books";
+import { getLastBookLesson } from "@/lib/lessons";
 import { sendToProfile } from "@/lib/push";
 import { backfillAskVectors } from "@/lib/quran/ask-store";
 import { decideReminder } from "@/lib/reminders";
@@ -53,6 +55,9 @@ export async function GET(request: Request) {
 
   const results: unknown[] = [];
 
+  /* Where the lessons stop, read once for the whole tick. */
+  const lastLesson = await getLastBookLesson();
+
   for (const { profileId, config } of rows) {
     // 1. The due count. Cheap, runs every tick.
     const [{ dueCount }] = await db
@@ -96,7 +101,10 @@ export async function GET(request: Request) {
     const notification = classNudge
       ? {
           title: "Durus",
-          body: `Add today's words from Lesson ${await nextLessonNumber(config.currentLesson)}`,
+          body: `Add today's words from ${lessonLabel(
+            Math.min(config.currentLesson + 1, lastLesson),
+            booksAvailable(lastLesson),
+          )}`,
           url: "/today",
         }
       : {
@@ -129,14 +137,6 @@ export async function GET(request: Request) {
   }
 
   return NextResponse.json({ accounts: rows.length, results });
-}
-
-async function nextLessonNumber(current: number): Promise<number> {
-  const [{ max }] = await db
-    .select({ max: sql<number>`max(${lessons.number})::int` })
-    .from(lessons)
-    .where(eq(lessons.deck, "book"));
-  return Math.min(current + 1, max ?? current + 1);
 }
 
 /*

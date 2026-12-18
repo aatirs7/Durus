@@ -132,7 +132,22 @@ function transliterateWord(word: string, initial: boolean): string {
     الشَّمْسُ is ash-shamsu, not al-shamsu. The hyphen is the corpus's convention
     and it is doing real work - "alwaraqu" hides where the article stops.
   */
-  if (chars[0] === ALIF && chars[1] === LAM) {
+  /*
+    الَّذِي and its family are not the article in front of a word. The lam itself
+    is doubled, so there is nothing after it to assimilate into, and reading it
+    as an article threw the lam and its vowel away: "al-dhi". Only the alif is
+    dealt with here, by the same rule as the article's (said when the word
+    starts the phrase, silent after another word), and the lam is left to the
+    ordinary loop, where its shaddah doubles it: "alladhi", "lladhi".
+  */
+  const lamMarks: string[] = [];
+  for (let m = 2; m < chars.length && isHarakah(chars[m]); m += 1) lamMarks.push(chars[m]);
+  const doubledLam = chars[0] === ALIF && chars[1] === LAM && lamMarks.includes(SHADDAH);
+
+  if (doubledLam) {
+    out += initial ? "a" : "";
+    i = 1;
+  } else if (chars[0] === ALIF && chars[1] === LAM) {
     let k = 2;
     while (k < chars.length && isHarakah(chars[k]) && chars[k] !== SHADDAH) k += 1;
     const after = chars[k];
@@ -194,8 +209,14 @@ function transliterateWord(word: string, initial: boolean): string {
     const sound =
       ch === "ة" ? (marks.some((m) => m in SHORT || m in TANWIN) ? "t" : "h") : consonant;
 
+    /*
+      Tanwin written on the alif maqsurah itself, مُوسىً rather than مُوسًى. The
+      letter is only a seat for the tanwin there and has no sound of its own.
+    */
+    const seat = ch === ALIF_MAQSURAH && marks.includes(FATHATAN);
+
     const doubled = marks.includes(SHADDAH) && i !== spentShaddahAt;
-    out += doubled ? sound + sound : sound;
+    out += seat ? "" : doubled ? sound + sound : sound;
 
     /*
       A dagger alif IS a long a, on its own, with no fathah written under it.
@@ -215,7 +236,14 @@ function transliterateWord(word: string, initial: boolean): string {
     */
     const next = chars[j];
     const nextMark = chars[j + 1];
-    const bare = next !== undefined && (nextMark === undefined || !isHarakah(nextMark) || nextMark === SUKUN);
+    /* An alif maqsurah carrying only a dagger alif (مُوسَىٰ, عَلَىٰ) is still the
+       one long a, written twice over; without this it came out "musaaa". */
+    const bare =
+      next !== undefined &&
+      (nextMark === undefined ||
+        !isHarakah(nextMark) ||
+        nextMark === SUKUN ||
+        (next === ALIF_MAQSURAH && nextMark === DAGGER_ALIF));
 
     /* ALIF_MAQSURAH prolongs exactly as alif does: عَلَى is "ala", and without
        this its own "a" landed on top of the fathah's - "alaa". */
@@ -240,11 +268,50 @@ function transliterateWord(word: string, initial: boolean): string {
       else if (m in SHORT) out += SHORT[m];
     }
 
+    /*
+      The letter that seats a fathatan is not read. For an alif that falls out
+      on its own, because alif has no sound here; an alif maqsurah has one, so
+      مُوسًى came out "musana" and مَعْنًى "manana" until it was skipped.
+    */
+    if (marks.includes(FATHATAN) && chars[j] === ALIF_MAQSURAH) {
+      const after = chars[j + 1];
+      if (after === undefined || !isHarakah(after)) {
+        i = j;
+        continue;
+      }
+    }
+
     i = j - 1;
   }
 
   return out;
 }
+
+/*
+  A one letter prefix written onto the article: وَالبَيْتُ, بِالجَامِعَةِ, كَالمَسْجِدِ.
+
+  The hand written corpus reads these as two words, "wa l-baytu", and read
+  letter by letter they came out as one with the article lost inside it:
+  "walbaytu", "walshshamsu", and "walllahi" for وَاللّٰهِ.
+
+  A prefix in general cannot be split off by rule, because the waw of وَلَدٌ
+  looks exactly like the waw of "and". This case can: it is the prefix with
+  its own vowel, then alif, then a lam that carries NO vowel, which is the
+  article and nothing else. وَالِدٌ has a kasrah on its lam and كَالَ a fathah,
+  so neither is touched. Only a sukun may sit on the lam.
+*/
+const PREFIXED_ARTICLE = /^(?:[وف]َ|بِ|كَ)(?=الْ?[^\u064B-\u0652\u0670])/;
+
+/*
+  لِ on the article is the same thing with one more twist: the article's alif is
+  not written at all, لِلطَّالِبِ. Read letter by letter the lam was kept AND the
+  sun letter doubled, "lilttalibi". The alif is put back and the rest is read
+  as the article after another word: "li t-talibi", "li l-mudarrisi".
+
+  The second lam must carry no vowel, as above, which leaves لِلّٰهِ alone: its
+  lam is doubled, and it stays "lillahi", the way the corpus's own cards have it.
+*/
+const LI_ARTICLE = /^لِ(?=لْ?[^\u064B-\u0652\u0670])/;
 
 export function transliterate(arabic: string): string {
   /* Only the first WORD is initial; the count ignores the whitespace the split
@@ -256,19 +323,35 @@ export function transliterate(arabic: string): string {
       .map((part) => {
         if (/\s/.test(part) || part === "") return part;
         seen += 1;
+        const prefix = part.match(PREFIXED_ARTICLE);
+        if (LI_ARTICLE.test(part)) {
+          return (
+            transliterateWord("لِ", seen === 1) +
+            " " +
+            transliterateWord(ALIF + part.slice(2), false)
+          );
+        }
+        if (prefix) {
+          return (
+            transliterateWord(prefix[0], seen === 1) +
+            " " +
+            transliterateWord(part.slice(prefix[0].length), false)
+          );
+        }
         return transliterateWord(part, seen === 1);
       })
       .join("")
       .trim()
       /*
-        A mark at the very end is dropped, and one in the middle is kept.
+        A mark at the very end is dropped, and one in the middle is kept. An
+        exclamation mark is treated as a question mark is.
 
         The corpus is consistent about this and it is not arbitrary: an interior
         one shows where a clause ended and a reply began, which a reader
         sounding the phrase out needs. A trailing one only repeats what the
         Arabic above it already shows.
       */
-      .replace(/[?,;]+$/, "")
+      .replace(/[?!,;]+$/, "")
       .trim()
   );
 }
