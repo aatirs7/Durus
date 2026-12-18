@@ -25,6 +25,24 @@ function grants(): Map<string, string[]> {
   return out;
 }
 
+/*
+  The gift that goes with the looks (owner, 18 Dec): a welcome, a note and a
+  dua for Fridays, for one person, with the giver able to preview it.
+  PRIVATE_GIFT is JSON, kept only in this server's environment:
+    { "people": { "<email>": "her" | "giver" }, "name", "note": { "eyebrow", "title", "body": [..], "sign" }, "duas": [{ "text", "ayah"?, "arabic"?, "ref"? }] }
+  The words never enter the app's code or git.
+*/
+type Gift = { people?: Record<string, string>; [k: string]: unknown };
+
+function gift(): Gift | null {
+  try {
+    const g = JSON.parse(process.env.PRIVATE_GIFT ?? "") as Gift;
+    return g && typeof g === "object" ? g : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function GET(request: Request) {
   const none = NextResponse.json({ looks: [] }, { headers: { "cache-control": "no-store" } });
   if (!clerkConfigured) return none;
@@ -40,7 +58,21 @@ export async function GET(request: Request) {
       if (e.verification?.status !== "verified") continue;
       for (const l of all.get(e.emailAddress.toLowerCase()) ?? []) looks.add(l);
     }
-    return NextResponse.json({ looks: KNOWN.filter((l) => looks.has(l)) }, { headers: { "cache-control": "no-store" } });
+    const g = gift();
+    let role: string | null = null;
+    if (g?.people) {
+      const people = new Map(Object.entries(g.people).map(([k, v]) => [k.trim().toLowerCase(), v]));
+      for (const e of user.emailAddresses) {
+        if (e.verification?.status !== "verified") continue;
+        const r = people.get(e.emailAddress.toLowerCase());
+        if (r === "her" || r === "giver") role = r;
+      }
+    }
+    const { people: _people, ...rest } = g ?? {};
+    return NextResponse.json(
+      { looks: KNOWN.filter((l) => looks.has(l)), ...(role ? { gift: { ...rest, role } } : {}) },
+      { headers: { "cache-control": "no-store" } },
+    );
   } catch {
     return none;
   }
