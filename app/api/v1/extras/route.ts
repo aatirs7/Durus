@@ -1,15 +1,14 @@
 import { NextResponse } from "next/server";
 
 import { clerkConfigured, verifyBearer } from "@/lib/api-auth";
-import { giftOf, grants, looksFor, roleFor } from "@/lib/extras";
+import { giftOf, grants, looksFor, personOf, roleFor, sentAyah } from "@/lib/extras";
 
 export const runtime = "nodejs";
 
 /*
   What an account has that others do not: the private looks and the gift.
   Who has them lives only in this server's environment (see lib/extras),
-  never in the app, in git or in a log. Everyone else gets an empty list,
-  which is also the answer when anything here fails.
+  never in the app, in git or in a log. Everyone else gets an empty list.
 */
 export async function GET(request: Request) {
   const none = NextResponse.json({ looks: [] }, { headers: { "cache-control": "no-store" } });
@@ -26,11 +25,15 @@ export async function GET(request: Request) {
     const g = giftOf(process.env.PRIVATE_GIFT);
     const role = roleFor(g, ids);
     const { people: _people, ...rest } = g ?? {};
+    const ayah = sentAyah(user.privateMetadata);
+    /* The giver sees her name behind the greeting only as a preview, until she has it herself. */
+    if (role === "giver" && personOf(g, "her")) delete rest.nameArabic;
     return NextResponse.json(
-      { looks, ...(role ? { gift: { ...rest, role } } : {}) },
+      { looks, ...(role ? { gift: { ...rest, role, ...(ayah ? { ayah } : {}) } } : {}) },
       { headers: { "cache-control": "no-store" } },
     );
   } catch {
-    return none;
+    /* An error, not an empty answer: the phone then keeps the looks it has. */
+    return NextResponse.json({ error: "unavailable" }, { status: 503, headers: { "cache-control": "no-store" } });
   }
 }

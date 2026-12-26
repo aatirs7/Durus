@@ -48,3 +48,31 @@ export function roleFor(g: Gift | null, ids: string[]): "her" | "giver" | null {
   }
   return role;
 }
+
+/*
+  An ayah one of the two chooses for the other's home page, whenever they
+  like (owner, 25 Dec: either way round). It is a reference only, never
+  words, and the latest one replaces the last. It is kept in the other's
+  private Clerk metadata, which no phone can read except through this route.
+*/
+export type Role = "her" | "giver";
+export type SentAyah = { surah: number; ayah: number; at: string; by: Role };
+
+const whole = (v: unknown, max: number): v is number => typeof v === "number" && Number.isInteger(v) && v >= 1 && v <= max;
+
+export function cleanAyah(raw: unknown): { surah: number; ayah: number } | null {
+  const r = (raw ?? {}) as Record<string, unknown>;
+  return whole(r.surah, 114) && whole(r.ayah, 286) ? { surah: r.surah, ayah: r.ayah } : null;
+}
+
+export function sentAyah(metadata: unknown): SentAyah | null {
+  const kept = ((metadata ?? {}) as Record<string, unknown>).giftAyah as Record<string, unknown> | undefined;
+  const ref = cleanAyah(kept);
+  return ref && typeof kept?.at === "string" && (kept.by === "her" || kept.by === "giver") ? { ...ref, at: kept.at, by: kept.by } : null;
+}
+
+/* Who has a role, as written: a Clerk user id (case sensitive) or an email. Null for "her" until she is switched on. */
+export function personOf(g: Gift | null, role: Role): string | null {
+  for (const [who, r] of Object.entries(g?.people ?? {})) if (r === role && who.trim()) return who.trim();
+  return null;
+}
