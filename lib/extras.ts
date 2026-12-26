@@ -7,7 +7,7 @@
     PRIVATE_LOOKS  "who=look,look;who=" (an empty list means every look)
     PRIVATE_GIFT   JSON: { "people": { "<who>": "her" | "giver" }, ...the gift }
 */
-export const KNOWN = ["princess", "moonlit", "andalus", "rose", "cherry", "mughal", "dubai", "desert", "jade", "tulips", "jasmine", "lanterns"];
+export const KNOWN = ["princess", "moonlit", "andalus", "rose", "cherry", "mughal", "dubai", "desert", "jade", "tulips", "jasmine", "lanterns", "chicago"];
 
 export function grants(raw: string | undefined): Map<string, string[]> {
   const out = new Map<string, string[]>();
