@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { verifyBearer } from "@/lib/api-auth";
-import { cleanAyah, giftOf, personOf, roleFor } from "@/lib/extras";
+import { cleanAyah, giftOf, personOf, roleFor, usedThisMonth } from "@/lib/extras";
 
 export const runtime = "nodejs";
 
@@ -32,6 +32,11 @@ export async function POST(request: Request) {
     }
     /* The other is named but has no account to be found: say so, rather than quietly keep it here. */
     if (other && !to) return answer({ error: "unavailable" }, 503);
+    /* One a month for her, by what the giver's account already holds from her. */
+    if (role === "her" && to) {
+      const at = usedThisMonth(role, (await who.clerkClient.users.getUser(to)).privateMetadata, new Date());
+      if (at) return answer({ error: "month", at }, 409);
+    }
     const ayah = { ...ref, at: new Date().toISOString(), by: role };
     await who.clerkClient.users.updateUserMetadata(to ?? who.clerkUserId, { privateMetadata: { giftAyah: ayah } });
     return answer({ sent: to !== null, ayah });

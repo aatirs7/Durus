@@ -76,3 +76,13 @@ export function personOf(g: Gift | null, role: Role): string | null {
   for (const [who, r] of Object.entries(g?.people ?? {})) if (r === role && who.trim()) return who.trim();
   return null;
 }
+
+/*
+  She has one choice a calendar month (owner, 27 Dec); the giver has as many
+  as they like. When this month's is already used: when it was made.
+*/
+export function usedThisMonth(role: Role, metadata: unknown, now: Date): string | null {
+  const kept = role === "her" ? sentAyah(metadata) : null;
+  if (kept?.by !== "her") return null;
+  return kept.at.slice(0, 7) === now.toISOString().slice(0, 7) ? kept.at : null;
+}

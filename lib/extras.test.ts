@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { KNOWN, cleanAyah, giftOf, grants, looksFor, personOf, roleFor, sentAyah } from "./extras";
+import { KNOWN, cleanAyah, giftOf, grants, looksFor, personOf, roleFor, sentAyah, usedThisMonth } from "./extras";
 
 describe("private looks and the gift", () => {
   it("match a verified email or a Clerk user id, in any case", () => {
@@ -34,5 +34,17 @@ describe("private looks and the gift", () => {
     expect(personOf(g, "her")).toBe("user_3AbC");
     expect(personOf(g, "giver")).toBe("giver@example.com");
     expect(personOf({ people: { "giver@example.com": "giver" } }, "her")).toBeNull();
+  });
+
+  it("gives her one choice a month, and the giver as many as they like", () => {
+    const now = new Date("2026-12-27T12:00:00Z");
+    const kept = (at: string, by: string) => ({ giftAyah: { surah: 13, ayah: 28, at, by } });
+    expect(usedThisMonth("her", kept("2026-12-01T00:00:00.000Z", "her"), now)).toBe("2026-12-01T00:00:00.000Z");
+    expect(usedThisMonth("her", kept("2026-11-30T23:59:59.000Z", "her"), now)).toBeNull();
+    expect(usedThisMonth("her", kept("2025-12-27T00:00:00.000Z", "her"), now)).toBeNull();
+    /* The giver's own preview, kept on the same account, is not hers. */
+    expect(usedThisMonth("her", kept("2026-12-26T00:00:00.000Z", "giver"), now)).toBeNull();
+    expect(usedThisMonth("giver", kept("2026-12-26T00:00:00.000Z", "her"), now)).toBeNull();
+    expect(usedThisMonth("her", {}, now)).toBeNull();
   });
 });
