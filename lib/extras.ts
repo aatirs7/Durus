@@ -71,6 +71,19 @@ export function sentAyah(metadata: unknown): SentAyah | null {
   return ref && typeof kept?.at === "string" && (kept.by === "her" || kept.by === "giver") ? { ...ref, at: kept.at, by: kept.by } : null;
 }
 
+/*
+  The ayah already waiting for her the first time (owner, 27 Dec), named in
+  the gift as `firstAyah`: { surah, ayah, at }. Only for her, and only until
+  the giver chooses another.
+*/
+export function ayahFor(g: Gift | null, role: Role | null, metadata: unknown): SentAyah | null {
+  const sent = sentAyah(metadata);
+  if (sent || role !== "her") return sent;
+  const first = g?.firstAyah as Record<string, unknown> | undefined;
+  const ref = cleanAyah(first);
+  return ref && typeof first?.at === "string" ? { ...ref, at: first.at, by: "giver" } : null;
+}
+
 /* Who has a role, as written: a Clerk user id (case sensitive) or an email. Null for "her" until she is switched on. */
 export function personOf(g: Gift | null, role: Role): string | null {
   for (const [who, r] of Object.entries(g?.people ?? {})) if (r === role && who.trim()) return who.trim();

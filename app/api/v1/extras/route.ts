@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { clerkConfigured, verifyBearer } from "@/lib/api-auth";
-import { giftOf, grants, looksFor, personOf, roleFor, sentAyah } from "@/lib/extras";
+import { ayahFor, giftOf, grants, looksFor, personOf, roleFor } from "@/lib/extras";
 
 export const runtime = "nodejs";
 
@@ -24,8 +24,8 @@ export async function GET(request: Request) {
     const looks = looksFor(all, ids);
     const g = giftOf(process.env.PRIVATE_GIFT);
     const role = roleFor(g, ids);
-    const { people: _people, ...rest } = g ?? {};
-    const ayah = sentAyah(user.privateMetadata);
+    const { people: _people, firstAyah: _first, ...rest } = g ?? {};
+    const ayah = ayahFor(g, role, user.privateMetadata);
     /* The giver sees her name behind the greeting only as a preview, until she has it herself. */
     if (role === "giver" && personOf(g, "her")) delete rest.nameArabic;
     return NextResponse.json(

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { KNOWN, cleanAyah, giftOf, grants, looksFor, personOf, roleFor, sentAyah, usedThisMonth } from "./extras";
+import { ayahFor, KNOWN, cleanAyah, giftOf, grants, looksFor, personOf, roleFor, sentAyah, usedThisMonth } from "./extras";
 
 describe("private looks and the gift", () => {
   it("match a verified email or a Clerk user id, in any case", () => {
@@ -46,5 +46,21 @@ describe("private looks and the gift", () => {
     expect(usedThisMonth("her", kept("2026-12-26T00:00:00.000Z", "giver"), now)).toBeNull();
     expect(usedThisMonth("giver", kept("2026-12-26T00:00:00.000Z", "her"), now)).toBeNull();
     expect(usedThisMonth("her", {}, now)).toBeNull();
+  });
+});
+
+describe("the ayah waiting for her", () => {
+  const g = { firstAyah: { surah: 19, ayah: 96, at: "2026-12-28T00:00:00.000Z" } };
+  const sent = { giftAyah: { surah: 2, ayah: 255, at: "2026-12-29T00:00:00.000Z", by: "giver" } };
+  it("is hers alone, until another is chosen", () => {
+    expect(ayahFor(g, "her", {})).toEqual({ surah: 19, ayah: 96, at: "2026-12-28T00:00:00.000Z", by: "giver" });
+    expect(ayahFor(g, "her", sent)).toEqual(sent.giftAyah);
+    expect(ayahFor(g, "giver", {})).toBeNull();
+    expect(ayahFor(g, null, {})).toBeNull();
+  });
+  it("is nothing when it is missing or malformed", () => {
+    expect(ayahFor({}, "her", {})).toBeNull();
+    expect(ayahFor({ firstAyah: { surah: 200, ayah: 1, at: "x" } }, "her", {})).toBeNull();
+    expect(ayahFor({ firstAyah: { surah: 19, ayah: 96 } }, "her", {})).toBeNull();
   });
 });
