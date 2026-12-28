@@ -19,7 +19,7 @@ import { CONTACT_EMAIL } from "@/lib/contact";
 */
 
 /* Bump when the substance changes, not when the wording is tidied. */
-const UPDATED = "16 December 2026";
+const UPDATED = "28 December 2026";
 
 export const metadata: Metadata = {
   title: "Privacy, Durus",
@@ -137,7 +137,9 @@ export default function PrivacyPage() {
           <strong>Quran Foundation</strong> (Quran.com). Your phone fetches them
           through the Durus server, sending only which surahs and ayahs are
           needed. Recitation audio is downloaded from Quran Foundation&apos;s
-          servers directly, which, like any website, see your IP address. Nothing
+          servers directly, which, like any website, see your IP address. If you
+          turn on spoken translations, that audio comes directly from
+          everyayah.com, which, like any website, sees your IP address. Nothing
           about you is sent with these requests.
         </P>
       </Section>

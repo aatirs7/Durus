@@ -1,6 +1,19 @@
 import { describe, expect, it } from "vitest";
 
-import { overLimit } from "./handler";
+import { handle, overLimit } from "./handler";
+
+describe("spoken translations", () => {
+  const ids = async (env: Record<string, string>) => ((await (await handle(new Request("https://x.test/api/v1/quran/spoken"), env)).json()) as { voices: { id: string }[] }).voices.map((v) => v.id);
+  it("offers only the voices switched on, and none by default", async () => {
+    expect(await ids({})).toEqual([]);
+    expect(await ids({ SPOKEN_TRANSLATIONS: "en, ur" })).toEqual(["en", "ur"]);
+    expect(await ids({ SPOKEN_TRANSLATIONS: "ur" })).toEqual(["ur"]);
+  });
+  it("is not kept for long, so one can be taken away", async () => {
+    const r = await handle(new Request("https://x.test/api/v1/quran/spoken"), {});
+    expect(r.headers.get("cache-control")).toBe("public, max-age=60, s-maxage=300");
+  });
+});
 
 describe("overLimit", () => {
   it("allows 20 asks a minute per address, then refuses until the next minute", () => {
