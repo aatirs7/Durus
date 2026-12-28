@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { ayahFor, KNOWN, cleanAyah, giftOf, grants, looksFor, personOf, roleFor, sentAyah, usedThisMonth } from "./extras";
+import { ayahFor, previewing, KNOWN, cleanAyah, giftOf, grants, looksFor, personOf, roleFor, sentAyah, usedThisMonth } from "./extras";
 
 describe("private looks and the gift", () => {
   it("match a verified email or a Clerk user id, in any case", () => {
@@ -62,5 +62,19 @@ describe("the ayah waiting for her", () => {
     expect(ayahFor({}, "her", {})).toBeNull();
     expect(ayahFor({ firstAyah: { surah: 200, ayah: 1, at: "x" } }, "her", {})).toBeNull();
     expect(ayahFor({ firstAyah: { surah: 19, ayah: 96 } }, "her", {})).toBeNull();
+  });
+});
+
+describe("the giver seeing her side", () => {
+  const now = new Date("2026-12-28T06:00:00.000Z");
+  const later = "2026-12-29T06:00:00.000Z";
+  it("is the giver's alone, and ends by itself", () => {
+    expect(previewing("giver", later, now)).toBe(true);
+    expect(previewing("giver", later, new Date(later))).toBe(false);
+    expect(previewing("her", later, now)).toBe(false);
+    expect(previewing(null, later, now)).toBe(false);
+  });
+  it("is off when no time, or nonsense, is set", () => {
+    for (const v of [undefined, "", "soon"]) expect(previewing("giver", v, now)).toBe(false);
   });
 });

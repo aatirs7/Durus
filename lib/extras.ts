@@ -84,6 +84,16 @@ export function ayahFor(g: Gift | null, role: Role | null, metadata: unknown): S
   return ref && typeof first?.at === "string" ? { ...ref, at: first.at, by: "giver" } : null;
 }
 
+/*
+  The giver seeing exactly what she will see (owner, 28 Dec): until the time
+  in PRIVATE_GIFT_PREVIEW, the giver's account is answered as hers. It ends by
+  itself, and it changes nothing for her or for anyone else.
+*/
+export function previewing(role: Role | null, until: string | undefined, now: Date): boolean {
+  const end = Date.parse(until?.trim() ?? "");
+  return role === "giver" && Number.isFinite(end) && now.getTime() < end;
+}
+
 /* Who has a role, as written: a Clerk user id (case sensitive) or an email. Null for "her" until she is switched on. */
 export function personOf(g: Gift | null, role: Role): string | null {
   for (const [who, r] of Object.entries(g?.people ?? {})) if (r === role && who.trim()) return who.trim();

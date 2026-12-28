@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { verifyBearer } from "@/lib/api-auth";
-import { cleanAyah, giftOf, personOf, roleFor, usedThisMonth } from "@/lib/extras";
+import { cleanAyah, giftOf, personOf, previewing, roleFor, usedThisMonth } from "@/lib/extras";
 
 export const runtime = "nodejs";
 
@@ -24,6 +24,8 @@ export async function POST(request: Request) {
     if (!role) return answer({ error: "not_found" }, 404);
     const ref = cleanAyah(await request.json().catch(() => null));
     if (!ref) return answer({ error: "bad_ayah" }, 400);
+    /* The giver trying out her side: it looks sent, and is kept nowhere, so it neither reaches her nor uses her month. */
+    if (previewing(role, process.env.PRIVATE_GIFT_PREVIEW, new Date())) return answer({ sent: true, ayah: { ...ref, at: new Date().toISOString(), by: "her" } });
     const other = personOf(gift, role === "giver" ? "her" : "giver");
     let to: string | null = other;
     if (other && !other.startsWith("user_")) {
