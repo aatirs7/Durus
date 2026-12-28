@@ -69,11 +69,11 @@ export default function PrivacyPage() {
           of <strong>what you have marked as memorized or understood</strong>,{" "}
           <strong>the tests you have passed</strong> and{" "}
           <strong>your bookmarks</strong> on the Durus server. Without an
-          account the copy is filed under a random key kept in your
-          phone&apos;s keychain; the server keeps only a scrambled form of that
+          account the copy is filed under a random key kept on your phone (in the
+          keychain on an iPhone; on Android the key goes when you delete the app); the server keeps only a scrambled form of that
           key and nothing that says who you are. With an account it is also
           filed under your account, so it follows you to a new phone. You can
-          turn backup off in Settings, This phone, which deletes the copy, and
+          turn backup off in Settings, Account and backup, which deletes the copy, and
           deleting your account deletes it too.
         </P>
       </Section>
@@ -110,9 +110,10 @@ export default function PrivacyPage() {
           location. The times are worked out on your phone, and the location is
           kept only on your phone, rounded to about a kilometre. It is never
           sent to us; to show the name of your city, your phone asks
-          Apple&apos;s map service once, under Apple&apos;s privacy policy. The widgets and the Live Activity read the
-          same times from your phone. You can turn location off in iOS
-          Settings at any time.
+          its own map service once: Apple&apos;s on an iPhone, Google&apos;s on
+          Android, each under its own privacy policy. On an iPhone, the widgets
+          and the Live Activity read the same times from your phone. You can turn
+          location off in your phone&apos;s settings at any time.
         </P>
       </Section>
 
@@ -124,8 +125,9 @@ export default function PrivacyPage() {
           heard and checked entirely on your phone by Tilawa; no recording is
           kept and no audio leaves your phone. Its model is a one-time download
           you choose to make. <strong>Speaking a search</strong> turns your
-          words into text with Apple&apos;s speech recognition, on your phone
-          where it supports that, otherwise through Apple under Apple&apos;s
+          words into text with your phone&apos;s own speech recognition: Apple&apos;s
+          on an iPhone, usually Google&apos;s on Android. It works on your phone
+          where that is supported, otherwise through that company under its
           privacy policy. Only the resulting text is used, as a typed search
           would be.
         </P>
@@ -152,15 +154,15 @@ export default function PrivacyPage() {
           no device identifier, nothing you typed and no ayahs. The server adds
           the numbers to the totals for that day across every phone, so one
           phone&apos;s use cannot be told apart. You can turn this off in
-          Settings, This phone.
+          Settings, Account and backup.
         </P>
       </Section>
 
       <Section title="Error reports">
         <P>
           If something in the app breaks, it sends the Durus server a short
-          error report: what went wrong in the code, the app version, and the
-          iOS version. It never includes your name, account, device, location,
+          error report: what went wrong in the code, the app version, and
+          the version of iOS or Android. It never includes your name, account, device, location,
           searches or anything you typed, and it is not linked to you. Reports
           are used only to fix bugs.
         </P>
@@ -207,7 +209,11 @@ export default function PrivacyPage() {
           the app.
         </P>
         <P>
-          If you cannot reach the app, email{" "}
+          The steps are also at{" "}
+          <Link className="text-lapis underline underline-offset-4" href="/delete-account">
+            durus.space/delete-account
+          </Link>
+          . If you cannot reach the app, email{" "}
           <a className="text-lapis underline underline-offset-4" href={`mailto:${CONTACT_EMAIL}`}>
             {CONTACT_EMAIL}
           </a>{" "}

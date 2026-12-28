@@ -30,6 +30,7 @@ const isPublic = createRouteMatcher([
   "/",
   "/privacy",
   "/support",
+  "/delete-account",
   "/sign-in(.*)",
   "/sign-up(.*)",
   "/unlock(.*)",
