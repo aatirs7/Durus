@@ -31,6 +31,8 @@ const isPublic = createRouteMatcher([
   "/privacy",
   "/support",
   "/delete-account",
+  "/surah/(.*)",
+  "/.well-known/apple-app-site-association",
   "/sign-in(.*)",
   "/sign-up(.*)",
   "/unlock(.*)",
